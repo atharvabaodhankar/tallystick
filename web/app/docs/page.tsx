@@ -165,8 +165,8 @@ console.log(time ? new Date(Number(time) * 1000) : 'No match')`}
             <code>429</code> means too many requests in a minute: wait, then retry.
           </p>
           <p>
-            The first request after a quiet spell can take up to a minute while our server wakes up. Set your
-            timeout to 90 seconds.
+            The first request after a quiet spell takes a few seconds longer while our server wakes up. Set
+            your timeout to 30 seconds.
           </p>
 
           <h2 id="limits">What a proof shows</h2>

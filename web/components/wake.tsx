@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 
-const NAP = 10 * 60_000 // the free API server sleeps after 15 quiet minutes
+const NAP = 10 * 60_000 // the API server sleeps after about 15 quiet minutes
 
 /** Starts the API while the visitor is still reading, so it is ready by the time they need it. */
 export function Wake({ apiUrl }: { apiUrl: string }) {
@@ -28,5 +28,5 @@ export function SlowNote() {
     const timer = setTimeout(() => setSlow(true), 3000)
     return () => clearTimeout(timer)
   }, [])
-  return slow ? <span>Waking up our server. This can take up to a minute.</span> : null
+  return slow ? <span>Waking up our server. This can take a moment.</span> : null
 }

@@ -19,6 +19,7 @@ import { Copy, Download, Link as LinkIcon, Lock, Plus } from '@/components/icons
 import { MeltDemo } from '@/components/melt-demo'
 import { Pile } from '@/components/pile'
 import { SiteShell } from '@/components/site-shell'
+import { env } from '@/lib/env'
 
 const original = 'Invoice 2041: 12 desks, paid in full on 14 March.'
 
@@ -270,7 +271,7 @@ export default function Home() {
             <Code
               label="Freeze and check with fetch"
               code={`// Freeze it
-await fetch('https://api.example.com/v1/records', {
+await fetch('${env.apiUrl}/v1/records', {
   method: 'POST',
   headers: {
     Authorization: 'Bearer tally_...',
@@ -280,7 +281,7 @@ await fetch('https://api.example.com/v1/records', {
 })
 
 // Check it, any time later
-const res = await fetch('https://api.example.com/v1/verify', {
+const res = await fetch('${env.apiUrl}/v1/verify', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ hash }),

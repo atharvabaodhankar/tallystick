@@ -84,6 +84,26 @@ test('two runs at once: one works, the other steps aside', async () => {
   assert.equal((await s.db.query('select 1 from batches')).rowCount, 1)
 })
 
+test('a waiting record asks for a later run, an anchored one does not', async () => {
+  s.later.calls = 0
+  await request('POST', '/v1/records', { hash: sha('later') })
+  await request('POST', '/v1/records', { hash: sha('later') })
+  assert.equal(s.later.calls, 2)
+  await s.anchor()
+  await request('POST', '/v1/records', { hash: sha('later') })
+  assert.equal(s.later.calls, 2)
+})
+
+test('a caller is told to try again while another run is under way', async () => {
+  await s.db.query(`update anchor_lock set locked_until = now() + interval '1 minute' where id = 1`)
+  try {
+    assert.equal((await s.anchor()).status, 503)
+  } finally {
+    await s.db.query('update anchor_lock set locked_until = now() where id = 1')
+  }
+  assert.equal((await s.anchor()).status, 200)
+})
+
 test('the timer leaves new records waiting and anchors them once they are due', async () => {
   const status = async () => (await request('POST', '/v1/verify', { hash: sha('timed') })).body.status
   await request('POST', '/v1/records', { hash: sha('timed') })

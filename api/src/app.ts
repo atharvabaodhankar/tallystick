@@ -68,11 +68,13 @@ export function createApp(deps: {
   verifySession: VerifySession
   anchorSecret: string
   batchSeconds: number
+  /** Asks for a later call to /internal/anchor. Left out where a timer does the work. */
+  anchorLater?: () => Promise<void>
 }) {
   const { db, chain } = deps
   const app = express()
   app.disable('x-powered-by')
-  app.set('trust proxy', 1) // Render puts exactly one proxy in front
+  app.set('trust proxy', 1) // Render and Cloud Run each put exactly one proxy in front
 
   // Open to any website: access needs a token in a header, never a cookie
   app.use('/v1', (req, res, next) => {
@@ -174,6 +176,7 @@ export function createApp(deps: {
       chain.chainId,
       body.hash,
     ])
+    if (!rows[0].anchored_at) await deps.anchorLater?.()
     res.status(inserted.rowCount ? 201 : 200).json(present(rows[0]))
   })
 
@@ -258,7 +261,9 @@ export function createApp(deps: {
     if (!timingSafeEqual(digest(req.get('x-anchor-secret') ?? ''), digest(deps.anchorSecret))) {
       throw new ApiError(401, 'invalid_secret', 'Wrong or missing x-anchor-secret header.')
     }
-    res.json(await anchorPending(db, chain))
+    const result = await anchorPending(db, chain)
+    // 503 makes the caller try again, as some records may still be waiting
+    res.status(result.busy ? 503 : 200).json(result)
   })
 
   app.use(() => {

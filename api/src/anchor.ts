@@ -11,6 +11,8 @@ const LEASE = '5 minutes'
  *
  * The tree is saved before anything is sent. If the process dies at any point,
  * the next run finds the unfinished batch and completes it.
+ *
+ * `busy` means records may still be waiting: another run holds the lock, or this one ran out of time.
  */
 export async function anchorPending(db: pg.Pool, chain: Chain): Promise<{ anchored: number; busy: boolean }> {
   // A lease in a table, not an advisory lock: Supabase's pooler doesn't keep sessions
@@ -21,11 +23,15 @@ export async function anchorPending(db: pg.Pool, chain: Chain): Promise<{ anchor
   if (lock.rowCount === 0) return { anchored: 0, busy: true }
 
   let anchored = 0
+  let busy = true
   const stopAt = Date.now() + 120_000 // well inside the lease, with room for one slow transaction
   try {
     while (Date.now() < stopAt) {
       const batch = (await openBatch(db, chain)) ?? (await createBatch(db, chain))
-      if (!batch) break
+      if (!batch) {
+        busy = false
+        break
+      }
 
       const result = await chain.anchor(batch.root)
       await db.query('update batches set tx_hash = $2, block_number = $3, anchored_at = $4 where id = $1', [
@@ -44,7 +50,7 @@ export async function anchorPending(db: pg.Pool, chain: Chain): Promise<{ anchor
       lock.rows[0].lease,
     ])
   }
-  return { anchored, busy: false }
+  return { anchored, busy }
 }
 
 type Batch = { id: string; root: Hex }

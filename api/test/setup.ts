@@ -15,12 +15,16 @@ export async function start() {
 
   const local = await startLocal({ port: 8546, databaseUrl })
   const supabase = await startFakeSupabase(4011)
+  const later = { calls: 0 }
   const app = createApp({
     db: local.db,
     chain: local.chain,
     verifySession: sessionVerifier(supabase.url),
     anchorSecret: SECRET,
     batchSeconds: 600,
+    anchorLater: async () => {
+      later.calls++
+    },
   })
   const server = app.listen(0)
   await once(server, 'listening')
@@ -51,6 +55,7 @@ export async function start() {
   return {
     ...local,
     base,
+    later,
     supabase,
     as,
     account,

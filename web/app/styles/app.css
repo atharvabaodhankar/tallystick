@@ -1,7 +1,7 @@
 /* App frame: sidebar on wide screens, bottom bar on phones */
 .app {
   display: grid;
-  grid-template-columns: 252px minmax(0, 1fr);
+  grid-template-columns: 268px minmax(0, 1fr);
   min-height: 100dvh;
 }
 .side {
@@ -9,9 +9,9 @@
   top: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 20px;
   height: 100dvh;
-  padding: 22px 16px 16px;
+  padding: 24px 16px 16px;
   background: var(--side);
 }
 .side > .site-logo {
@@ -41,7 +41,7 @@
 }
 .side-nav {
   display: grid;
-  gap: 2px;
+  gap: 4px;
 }
 .side-nav a {
   display: flex;
@@ -73,15 +73,15 @@
 }
 .side-foot {
   display: grid;
-  gap: 10px;
+  grid-template-columns: minmax(0, 1fr); /* a long name shortens instead of widening the sidebar */
+  gap: 12px;
   margin-top: auto;
 }
 .account .menu-button {
   width: 100%;
-  padding: 6px 8px;
+  padding: 6px 12px 6px 8px;
 }
 .account .menu-button > svg {
-  margin-left: auto;
   rotate: 180deg;
 }
 .avatar {
@@ -96,8 +96,12 @@
   font-weight: 700;
 }
 .account-name {
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
+  font-size: 0.9375rem;
   font-weight: 700;
+  text-align: left;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -107,15 +111,23 @@
   width: 318px;
 }
 .account .segmented-set {
-  padding: 6px 10px;
+  margin-bottom: 6px;
+  padding: 6px 12px 16px;
+  border-bottom: 2px solid var(--line);
+}
+.account .segmented {
+  width: 100%;
 }
 .account .segmented label {
-  padding: 5px 11px;
+  flex: 1;
+  padding: 5px 8px;
 }
 .account-email {
-  padding: 6px 10px;
+  overflow: hidden;
+  padding: 8px 12px 6px;
   color: var(--muted);
   font-size: 0.875rem;
+  text-overflow: ellipsis;
 }
 .account-extra {
   display: none;
@@ -201,11 +213,11 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px 20px;
-  margin-bottom: 24px;
+  gap: 16px 20px;
+  margin-bottom: 32px;
 }
 .page-head p {
-  margin-top: 4px;
+  margin-top: 12px;
   color: var(--muted);
 }
 .page-head h1 {
@@ -217,7 +229,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  margin: 44px 0 10px;
+  margin: 56px 0 16px;
 }
 .back {
   display: inline-flex;
@@ -236,7 +248,7 @@
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-  gap: 18px;
+  gap: 20px;
 }
 .card {
   display: flex;
@@ -250,6 +262,7 @@
   font-size: 1.0625rem;
 }
 .card .number {
+  margin: 6px 0 8px;
   font: 400 4.25rem / 1 var(--display);
 }
 .card .note {
@@ -313,11 +326,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
+  gap: 12px;
+  margin-bottom: 24px;
 }
 .notice + .toolbar {
-  margin-top: 18px;
+  margin-top: 24px;
 }
 .search {
   position: relative;
@@ -326,8 +339,8 @@
 }
 .search svg {
   position: absolute;
-  top: 14px;
-  left: 16px;
+  top: calc(50% - 8px);
+  left: 18px;
 }
 .search input {
   min-height: 46px;
@@ -429,7 +442,8 @@
   .records tbody tr {
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: 2px 14px;
+    align-items: center;
+    gap: 4px 14px;
     padding-block: var(--row);
     border-top: 2px solid var(--line);
   }
@@ -466,13 +480,17 @@
 /* One record */
 .record-title {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin: 6px 0 10px;
+  margin: 14px 0 16px;
 }
+form.record-title {
+  flex-wrap: wrap;
+}
+/* A file name, so the plain typeface: every letter and digit has to be readable */
 .record-title h1 {
   min-width: 0;
+  font: 700 clamp(1.5rem, 3.2vw, 2rem) / 1.25 var(--sans);
   overflow-wrap: anywhere;
 }
 .record-title input {
@@ -484,8 +502,9 @@
 .record-status {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 14px;
-  margin-bottom: 14px;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 20px;
 }
 .record-status p {
   color: var(--muted);
@@ -493,18 +512,22 @@
 .record-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;
-  gap: 40px;
-  margin: 28px 0 40px;
+  gap: 48px;
+  margin: 36px 0 60px;
 }
 .record-side {
   display: grid;
   align-content: start;
-  gap: 28px;
+  gap: 32px;
 }
 .record-side section {
   display: grid;
   justify-items: start;
-  gap: 10px;
+  gap: 14px;
+}
+.record-side section + section {
+  padding-top: 32px;
+  border-top: 2px solid var(--line);
 }
 .record-side p {
   color: var(--muted);
@@ -526,7 +549,7 @@
   flex: 1 1 180px;
 }
 .app-main > h2 {
-  margin-bottom: 10px;
+  margin-bottom: 18px;
 }
 @media (max-width: 940px) {
   .record-grid {

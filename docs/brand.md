@@ -21,7 +21,7 @@ Areas with the `paint` class look the same in both themes and carry blueberry te
 
 ## Type
 
-Bagel Fat One for headings, Figtree for everything else, DM Mono for codes. The wordmark is outlined.
+Bagel Fat One for headings, Figtree for everything else (file names too, even as a page title), DM Mono for codes. The wordmark is outlined.
 
 ## Icons
 

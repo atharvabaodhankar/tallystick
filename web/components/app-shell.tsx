@@ -7,7 +7,19 @@ import { signOut } from '@/lib/auth-actions'
 import type { Me } from '@/lib/types'
 import { AddDialog } from './add-dialog'
 import { CommandMenu } from './command-menu'
-import { ChevronDown, Docs, Key, Overview, Plus, Records, Search, Settings, SignOut, Verify } from './icons'
+import {
+  ChevronDown,
+  Command,
+  Docs,
+  Key,
+  Overview,
+  Plus,
+  Records,
+  Search,
+  Settings,
+  SignOut,
+  Verify,
+} from './icons'
 import { Logo } from './logo'
 import { usePrefs } from './prefs'
 import { ThemeSwitch } from './theme-switch'
@@ -136,17 +148,17 @@ export function AppShell({
               <p className="account-email">{me.email}</p>
               <ThemeSwitch />
               <button type="button" className="menu-item account-help" onClick={() => setPanel('help')}>
-                Keyboard shortcuts
+                <Command size={18} /> Keyboard shortcuts
               </button>
               <Link className="menu-item account-extra" href="/verify">
-                Check a file
+                <Verify size={18} /> Check a file
               </Link>
               <Link className="menu-item account-extra" href="/docs">
-                Developer docs
+                <Docs size={18} /> Developer docs
               </Link>
               <form action={signOut}>
                 <button type="submit" className="menu-item">
-                  <SignOut size={16} /> Sign out
+                  <SignOut size={18} /> Sign out
                 </button>
               </form>
             </Menu>

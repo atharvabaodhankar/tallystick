@@ -485,7 +485,7 @@ dialog::backdrop {
 .menu-item {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   width: 100%;
   min-height: 44px;
   padding: 6px 12px;
@@ -494,6 +494,7 @@ dialog::backdrop {
   background: none;
   color: var(--ink);
   font-size: 0.9375rem;
+  font-weight: 600;
   text-align: left;
   text-decoration: none;
 }
@@ -549,8 +550,9 @@ kbd {
 .facts > div {
   display: grid;
   grid-template-columns: 12rem minmax(0, 1fr);
+  align-items: center;
   gap: 4px 20px;
-  padding: 12px 0;
+  padding: 16px 0;
   border-top: 2px solid var(--line);
 }
 .facts dt {

@@ -15,7 +15,7 @@ export default function Verify() {
         <p className="lead">
           See if your copy is the original, and when it was frozen. You don’t need an account.
         </p>
-        <Checker apiUrl={env.apiUrl} />
+        <Checker apiUrls={env.apiUrls} />
       </div>
     </SiteShell>
   )

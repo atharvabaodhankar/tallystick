@@ -1,14 +1,15 @@
+import { fetchFirst } from './failover'
 import type { SharedRecord, VerifyResult } from './types'
 
 /** Called from the browser: the check is public and needs no account. */
 export async function verifyHash(
-  apiUrl: string,
+  apiUrls: string[],
   hash: string,
   proof?: SharedRecord['proof']
 ): Promise<VerifyResult> {
   let res: Response
   try {
-    res = await fetch(`${apiUrl}/v1/verify`, {
+    res = await fetchFirst(apiUrls, '/v1/verify', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(proof ? { hash, proof } : { hash }),

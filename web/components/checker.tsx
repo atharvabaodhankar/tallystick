@@ -14,7 +14,7 @@ import { SlowNote } from './wake'
 type Outcome = { name: string; hash: string; result: VerifyResult }
 
 /** Checks a file or text against everything on record. */
-export function Checker({ apiUrl }: { apiUrl: string }) {
+export function Checker({ apiUrls }: { apiUrls: string[] }) {
   const [mode, setMode] = useState<'file' | 'text'>('file')
   const [text, setText] = useState('')
   const [proof, setProof] = useState<{ name: string; value: SharedRecord['proof'] } | null>(null)
@@ -33,7 +33,7 @@ export function Checker({ apiUrl }: { apiUrl: string }) {
     setOutcome(null)
     try {
       const hash = await getHash()
-      setOutcome({ name, hash, result: await verifyHash(apiUrl, hash, proof?.value) })
+      setOutcome({ name, hash, result: await verifyHash(apiUrls, hash, proof?.value) })
     } catch (err) {
       setError((err as Error).message)
     } finally {

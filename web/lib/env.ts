@@ -11,6 +11,12 @@ export const env = {
   get apiUrl() {
     return read('NEXT_PUBLIC_API_URL')
   },
+  /** The API's addresses in the order to try them. The backup is optional. */
+  get apiUrls() {
+    return process.env.NEXT_PUBLIC_API_BACKUP_URL
+      ? [this.apiUrl, read('NEXT_PUBLIC_API_BACKUP_URL')]
+      : [this.apiUrl]
+  },
   get siteUrl() {
     return read('NEXT_PUBLIC_SITE_URL')
   },

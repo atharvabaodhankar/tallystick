@@ -2,6 +2,7 @@ import 'server-only'
 import { redirect } from 'next/navigation'
 import { cache } from 'react'
 import { env } from './env'
+import { fetchFirst } from './failover'
 import { sessionToken } from './supabase'
 import type { Me } from './types'
 
@@ -21,10 +22,9 @@ export async function apiFetch(
 ) {
   const { method = 'GET', body, token } = init
   try {
-    return await fetch(env.apiUrl + path, {
+    return await fetchFirst(env.apiUrls, path, {
       method,
       cache: 'no-store',
-      signal: AbortSignal.timeout(90_000), // a sleeping free-tier server takes a while to wake
       headers: {
         ...(token ? { authorization: `Bearer ${token}` } : {}),
         ...(body === undefined ? {} : { 'content-type': 'application/json' }),

@@ -1,5 +1,4 @@
-# Backup only: the API anchors records itself while it is awake. This wakes it once a day to
-# finish anything left waiting when it went to sleep.
+# Backup only: the API anchors records itself. This calls it once a day to finish anything it missed.
 name: Put waiting records on chain
 on:
   schedule:

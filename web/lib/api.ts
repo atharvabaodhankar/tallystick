@@ -24,7 +24,7 @@ export async function apiFetch(
     return await fetch(env.apiUrl + path, {
       method,
       cache: 'no-store',
-      signal: AbortSignal.timeout(60_000), // a sleeping free-tier server takes a while to wake
+      signal: AbortSignal.timeout(90_000), // a sleeping free-tier server takes a while to wake
       headers: {
         ...(token ? { authorization: `Bearer ${token}` } : {}),
         ...(body === undefined ? {} : { 'content-type': 'application/json' }),

@@ -8,6 +8,7 @@ import { Drop } from './drop'
 import { Close, File as FileIcon, Text } from './icons'
 import { Pop } from './pop'
 import { Notice, Segmented, Switch } from './ui'
+import { SlowNote } from './wake'
 
 type Item = {
   key: number
@@ -197,6 +198,9 @@ export function AddDialog({
         hint="Anyone with the link sees the file’s name, its fingerprint and the dates. They can’t see the file."
       />
       {error && <Notice>{error}</Notice>}
+      <p role="status" className="field-hint slow-note">
+        {saving && <SlowNote />}
+      </p>
       <footer className="dialog-foot">
         <button type="button" className="button" onClick={onClose}>
           Cancel

@@ -52,6 +52,21 @@ test('the landing page melts a changed copy', async ({ page }) => {
   await expect(page.getByText('Still frozen. This is the original.')).toBeVisible()
 })
 
+test('opening the site wakes the API, and a slow answer is explained', async ({ page }) => {
+  const woken = page.waitForRequest(/\/health$/)
+  await page.goto('/')
+  await woken
+  await page.goto('/verify')
+  await page.route('**/v1/verify', async (route) => {
+    await new Promise((r) => setTimeout(r, 4500))
+    await route.continue()
+  })
+  await page.getByLabel('Choose a file to check').setInputFiles(file('slow.txt', 'slow'))
+  await expect(page.getByText('Waking up our server.')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'No match found' })).toBeVisible()
+  await expect(page.getByText('Waking up our server.')).toBeHidden()
+})
+
 test('the ice pops can be thrown, and rest when motion is reduced', async ({ page }) => {
   await page.goto('/')
   const pop = page.locator('.pile > div').first()

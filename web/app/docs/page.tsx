@@ -164,6 +164,10 @@ console.log(time ? new Date(Number(time) * 1000) : 'No match')`}
             Errors look like <code>{'{"error": {"code": "invalid_request", "message": "…"}}'}</code>. A{' '}
             <code>429</code> means too many requests in a minute: wait, then retry.
           </p>
+          <p>
+            The first request after a quiet spell can take up to a minute while our server wakes up. Set your
+            timeout to 90 seconds.
+          </p>
 
           <h2 id="limits">What a proof shows</h2>
           <p>

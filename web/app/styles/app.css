@@ -699,6 +699,17 @@ form.record-title {
 }
 
 /* Loading */
+.waking {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 24px;
+  color: var(--muted);
+  text-align: center;
+}
+.slow-note:empty {
+  display: none;
+}
 .skeleton {
   display: grid;
   gap: 16px;

@@ -10,6 +10,8 @@ import type { Metadata, Viewport } from 'next'
 import { cookies } from 'next/headers'
 import type { ReactNode } from 'react'
 import { PrefsProvider } from '@/components/prefs'
+import { Wake } from '@/components/wake'
+import { env } from '@/lib/env'
 import { readPrefs } from '@/lib/prefs'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -39,6 +41,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           Skip to content
         </a>
         <PrefsProvider initial={prefs}>{children}</PrefsProvider>
+        <Wake apiUrl={env.apiUrl} />
       </body>
     </html>
   )

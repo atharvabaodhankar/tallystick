@@ -9,6 +9,7 @@ import { External, File as FileIcon, Text } from './icons'
 import { Pop } from './pop'
 import { Time } from './time'
 import { Notice, Segmented } from './ui'
+import { SlowNote } from './wake'
 
 type Outcome = { name: string; hash: string; result: VerifyResult }
 
@@ -90,7 +91,11 @@ export function Checker({ apiUrl }: { apiUrl: string }) {
       )}
 
       <div aria-live="polite" className="checker-out">
-        {busy && <p className="working">Checking…</p>}
+        {busy && (
+          <p className="working">
+            Checking… <SlowNote />
+          </p>
+        )}
         {error && <Notice>{error}</Notice>}
       </div>
 

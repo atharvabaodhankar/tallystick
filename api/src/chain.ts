@@ -1,10 +1,11 @@
 import { type Address, createPublicClient, createWalletClient, type Hex, http } from 'viem'
 import { privateKeyToAccount } from 'viem/accounts'
-import { base, baseSepolia, foundry } from 'viem/chains'
+import { base, baseSepolia, foundry, polygon } from 'viem/chains'
 import type { Config } from './config.js'
 import { abi } from './contract.js'
 
 const chains = {
+  [polygon.id]: polygon,
   [baseSepolia.id]: baseSepolia,
   [base.id]: base,
   [foundry.id]: { ...foundry, name: 'Local test network' },
@@ -16,7 +17,7 @@ export function network(chainId: number, txHash?: string | null) {
   return {
     chainId,
     name: chain?.name ?? `Chain ${chainId}`,
-    testnet: chainId !== base.id,
+    testnet: chainId !== polygon.id && chainId !== base.id,
     txUrl: explorer && txHash ? `${explorer}/tx/${txHash}` : null,
   }
 }

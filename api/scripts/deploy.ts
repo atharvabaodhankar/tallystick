@@ -1,9 +1,9 @@
 import { createPublicClient, createWalletClient, type Hex, http } from 'viem'
 import { privateKeyToAccount } from 'viem/accounts'
-import { base, baseSepolia, foundry } from 'viem/chains'
+import { base, baseSepolia, foundry, polygon } from 'viem/chains'
 import { abi, bytecode } from '../src/contract.js'
 
-const chain = [baseSepolia, base, foundry].find((c) => c.id === Number(process.env.CHAIN_ID))
+const chain = [polygon, base, baseSepolia, foundry].find((c) => c.id === Number(process.env.CHAIN_ID))
 if (!chain || !process.env.PRIVATE_KEY || !process.env.RPC_URL) {
   throw new Error('Set CHAIN_ID, RPC_URL and PRIVATE_KEY first. See .env.example.')
 }

@@ -74,16 +74,19 @@ Start on Base Sepolia, a free test network.
 6. **Protect `main`.** Require the `check` and `e2e` jobs before merging. Render deploys only after
    checks pass; Vercel deploys every push to `main`, so this rule is what guards the web app.
 
-### Move from Base Sepolia to Base
+### Move from Base Sepolia to a real network
+
+Polygon (`137`, fees in POL) and Base (`8453`, fees in ETH) both work.
 
 1. Run the "Put waiting records on chain" workflow once so nothing is left waiting on the test
    network.
-2. Fund the server's address with a little ETH on Base.
-3. Set `CHAIN_ID=8453` and a Base `RPC_URL`, then run `npm run deploy-contract -w api`.
-4. Update `CHAIN_ID`, `RPC_URL` and `CONTRACT_ADDRESS` on Render.
+2. Create a new private key and send its address a little POL on Polygon, or ETH on Base.
+3. Set `PRIVATE_KEY`, `CHAIN_ID`, `RPC_URL` and, on Polygon, `CONFIRMATIONS=10`. Then run
+   `npm run deploy-contract -w api`.
+4. Update the same values and `CONTRACT_ADDRESS` on Render.
 
-Old records stay in the dashboard, marked as test network. They are not copied to Base, and `verify`
-only answers for the current network.
+Old records stay in the dashboard, marked as test network. They are not copied, and `verify` only
+answers for the current network.
 
 ## Security
 

@@ -209,6 +209,53 @@
   margin-top: 56px;
 }
 
+.swap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 24px;
+  margin-top: 56px;
+}
+.swap > div {
+  padding: clamp(28px, 4vw, 48px);
+  border-radius: 48px;
+  color: var(--ink);
+}
+.swap-old {
+  background: var(--lychee);
+}
+.swap-old ul {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+  font-size: 1.25rem;
+  font-weight: 550;
+}
+.swap-old li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.swap-old svg {
+  color: var(--button);
+}
+.swap-new {
+  background: var(--mint);
+}
+.swap-new p {
+  font-size: 1.25rem;
+  font-weight: 550;
+}
+.swap-new .swap-big {
+  margin: 14px 0 16px;
+  font: 400 clamp(3rem, 6vw, 5rem) / 1 var(--display);
+}
+.swap-new .swap-dev {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 3px solid var(--blueberry);
+  font-size: 1.0625rem;
+}
+
 .examples {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
@@ -402,7 +449,7 @@
   margin: 22px 0 30px;
   font-size: 1.25rem;
 }
-.landing .developers .button-large {
+.landing .developers .button-large:first-child {
   background: var(--mango);
 }
 .landing .developers .code {

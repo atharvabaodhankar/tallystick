@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
     title: { default: 'Tallystick: freeze any file, prove it never changed', template: '%s · Tallystick' },
     description:
-      'Freeze any photo, contract or document. If anyone changes even one letter later, you can show which copy is the original. No tech skills needed.',
+      'Blockchain proof for any photo, contract or document, without a wallet or coins. If anyone changes even one letter later, you can show which copy is the original.',
   }
 }
 

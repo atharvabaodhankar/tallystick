@@ -14,6 +14,7 @@ export async function SiteShell({ children }: { children: ReactNode }) {
       <Link href="/#examples">Examples</Link>
       <Link href="/#how">How it works</Link>
       <Link href="/verify">Check a file</Link>
+      <Link href="/docs">Developers</Link>
       {!signedIn && <Link href="/sign-in">Sign in</Link>}
     </>
   )

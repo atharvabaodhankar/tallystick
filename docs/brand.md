@@ -44,10 +44,11 @@ Write for someone who has never heard of a blockchain.
 | ----------------------- | ---------------------------- |
 | Freeze, frozen          | Anchor, record, on chain     |
 | Fingerprint, short code | Hash, SHA-256                |
-| Public book             | Ledger, network, transaction |
+| Blockchain              | Ledger, network, transaction |
 | My files                | Records                      |
 
-"Blockchain" is explained once on the landing page. Developer pages use the normal technical terms. Never
+Say "blockchain" openly: people should know what they are using and that we do the hard part for them.
+Explain it as a public book the first time. Developer pages use the normal technical terms. Never
 promise more than a proof shows: that a file existed by a date and has not changed since. It does not show
 who made it or that it is true.
 

@@ -105,7 +105,7 @@ export default async function RecordPage({ params }: PageProps<'/app/records/[id
           </dd>
         </div>
         <div>
-          <dt>Public book</dt>
+          <dt>Blockchain</dt>
           <dd>
             {network.name}
             {network.txUrl && (

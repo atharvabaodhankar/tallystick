@@ -14,12 +14,13 @@ import {
   SmallPop,
   Tray,
 } from '@/components/art'
-import { Code } from '@/components/code'
-import { Copy, Download, Link as LinkIcon, Lock, Plus } from '@/components/icons'
+import { CodeTabs } from '@/components/code-tabs'
+import { Close, Copy, Download, Link as LinkIcon, Lock, Plus } from '@/components/icons'
 import { MeltDemo } from '@/components/melt-demo'
 import { Pile } from '@/components/pile'
 import { SiteShell } from '@/components/site-shell'
 import { env } from '@/lib/env'
+import { samples } from '@/lib/samples'
 
 const original = 'Invoice 2041: 12 desks, paid in full on 14 March.'
 
@@ -32,6 +33,14 @@ const papers = [
   'Meeting notes',
   'Exam results',
   'Medical bills',
+]
+
+const homework = [
+  'Install a crypto wallet',
+  'Guard 12 secret words forever',
+  'Buy coins to pay the fees',
+  'Learn to write a smart contract',
+  'Launch it and hope it works',
 ]
 
 const examples = [
@@ -91,13 +100,13 @@ const ourSteps = [
   {
     Art: Collect,
     title: 'We collect a tray',
-    text: 'Every few minutes we gather all the new fingerprints and lock them in together. We pay the fee for this, not you.',
+    text: 'Every few minutes we gather all the new fingerprints and lock them in together. We pay the blockchain fee, not you.',
     where: 'At Tallystick',
   },
   {
     Art: Book,
-    title: 'It goes in a public book',
-    text: 'That book is called a blockchain. Many computers around the world keep the same copy, so nobody can quietly edit it. Not even us.',
+    title: 'It goes on the blockchain',
+    text: 'Think of it as a public book. Many computers around the world keep the same copy, so nobody can quietly edit it. Not even us.',
     where: 'Out in the open',
   },
 ]
@@ -127,6 +136,10 @@ const questions = [
     a: 'No. You sign up with an email, like any other website. We take care of the blockchain part and pay its fees.',
   },
   {
+    q: 'Why use a blockchain at all?',
+    a: 'So you don’t have to trust us. If the dates sat in our own database, we could change them. On a blockchain nobody can, and anyone can check.',
+  },
+  {
     q: 'Can other people see my file?',
     a: 'No. Your file stays on your device. Only its fingerprint, a short code, is public. If your text is very short, like a phone number, someone could guess it, so freeze a longer document instead.',
   },
@@ -154,10 +167,7 @@ export default function Home() {
             Freeze any file. <br />
             Prove it never changed.
           </h1>
-          <p>
-            If anyone changes even one letter later, you’ll know, and you can show it. You don’t need any tech
-            skills.
-          </p>
+          <p>It’s blockchain proof without the blockchain part. No wallet, no coins, no tech skills.</p>
           <div className="actions">
             <Link className="button button-primary button-large" href="/sign-up">
               Freeze a file
@@ -186,7 +196,32 @@ export default function Home() {
           </div>
         </div>
 
-        <section id="examples" className="area area-first">
+        <section id="blockchain" className="area area-first">
+          <h2>“I don’t know blockchain” is no longer an excuse</h2>
+          <p className="area-lead">You get the proof. We do the homework.</p>
+          <div className="swap">
+            <div className="swap-old rise paint">
+              <h3>The usual way</h3>
+              <ul>
+                {homework.map((item) => (
+                  <li key={item}>
+                    <Close size={20} /> {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="swap-new rise paint">
+              <h3>With Tallystick</h3>
+              <p className="swap-big">Pick a file.</p>
+              <p>That’s the whole list. The wallet, the fees and the smart contract are our problem now.</p>
+              <p className="swap-dev">
+                Building an app? It’s one API call: <code>POST /v1/records</code>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="examples" className="area area-sky">
           <h2>When would I use this?</h2>
           <p className="area-lead">Any time you may need to say “this is the original.”</p>
           <ul className="examples">
@@ -236,8 +271,8 @@ export default function Home() {
           <div className="later">
             <h3>Later, someone checks a copy</h3>
             <p>
-              Their browser makes a fingerprint of their file and we look for it in the book. Same fingerprint
-              means it’s the original. A different one means something changed.
+              Their browser makes a fingerprint of their file and we look for it on the blockchain. Same
+              fingerprint means it’s the original. A different one means something changed.
             </p>
           </div>
         </section>
@@ -259,35 +294,21 @@ export default function Home() {
           <Drip from="var(--bg)" flip />
           <div className="developers-in">
             <div>
-              <h2>Building an app?</h2>
+              <h2>Blockchain is just an API now</h2>
               <p>
-                Add freezing to your own app or website with two short requests. It works with any language,
-                and you never have to touch the blockchain yourself.
+                No Solidity. No wallet. No gas. One request freezes a file’s fingerprint, another checks it.
+                If you can call an API, you can build on a blockchain.
               </p>
-              <Link className="button button-large" href="/docs">
-                Read the docs
-              </Link>
+              <div className="actions">
+                <Link className="button button-large" href="/app/keys">
+                  Get an API key
+                </Link>
+                <Link className="button button-large" href="/docs">
+                  Read the docs
+                </Link>
+              </div>
             </div>
-            <Code
-              label="Freeze and check with fetch"
-              code={`// Freeze it
-await fetch('${env.apiUrl}/v1/records', {
-  method: 'POST',
-  headers: {
-    Authorization: 'Bearer tally_...',
-    'Content-Type': 'application/json',
-  },
-  body: JSON.stringify({ hash, label: 'Invoice 2041' }),
-})
-
-// Check it, any time later
-const res = await fetch('${env.apiUrl}/v1/verify', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ hash }),
-})
-const { status } = await res.json() // "verified"`}
-            />
+            <CodeTabs samples={samples(env.apiUrl)} />
           </div>
         </section>
 

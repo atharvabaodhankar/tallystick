@@ -127,7 +127,7 @@ export function Checker({ apiUrl }: { apiUrl: string }) {
           )}
           {outcome.result.network.txUrl && (
             <a className="button" href={outcome.result.network.txUrl} target="_blank" rel="noreferrer">
-              See it in the public book <External size={16} title="Opens in a new tab" />
+              See it on the blockchain <External size={16} title="Opens in a new tab" />
             </a>
           )}
           <details className="fingerprint">
@@ -141,7 +141,7 @@ export function Checker({ apiUrl }: { apiUrl: string }) {
         <summary>I have a proof file</summary>
         <p>
           If someone sent you a proof file, choose it here, then check your file or text above. We’ll look it
-          up straight in the public book.
+          up straight on the blockchain.
         </p>
         <label className="button button-file">
           {proof ? 'Choose a different proof' : 'Choose proof file'}

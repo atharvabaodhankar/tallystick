@@ -84,7 +84,7 @@ export default async function SharedProof({ params }: PageProps<'/p/[id]'>) {
           <PrintButton />
           {network.txUrl && (
             <a className="button" href={network.txUrl} target="_blank" rel="noreferrer">
-              See it in the public book <External size={16} title="Opens in a new tab" />
+              See it on the blockchain <External size={16} title="Opens in a new tab" />
             </a>
           )}
         </div>

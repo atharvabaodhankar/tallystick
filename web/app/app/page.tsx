@@ -28,8 +28,8 @@ export default async function OverviewPage() {
         </div>
         <h2>Freeze your first file</h2>
         <p>
-          Choose a photo, a document or any other file. In a few minutes you’ll have a proof you can share.
-          The file itself stays on your device.
+          Choose a photo, a document or any other file. In a few minutes its fingerprint is on the blockchain
+          and you have a proof you can share. The file itself stays on your device.
         </p>
         <div className="actions">
           <AddButton>Freeze your first file</AddButton>

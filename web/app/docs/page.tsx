@@ -1,15 +1,19 @@
 import Link from 'next/link'
 import { Code } from '@/components/code'
+import { CodeTabs } from '@/components/code-tabs'
 import { SiteShell } from '@/components/site-shell'
 import { env } from '@/lib/env'
+import { samples } from '@/lib/samples'
 
 export const metadata = {
   title: 'For developers',
-  description: 'Record and check proofs from your own app with a small HTTP API.',
+  description:
+    'Put proofs on a blockchain from your own app with a small HTTP API. No wallet, gas or Solidity.',
 }
 
 const contents = [
   ['start', 'Before you start'],
+  ['quick', 'The whole thing'],
   ['hash', 'Hash your data'],
   ['record', 'Record it'],
   ['read', 'Read it back'],
@@ -34,7 +38,8 @@ export default function Docs() {
         <article className="prose">
           <h1>For developers</h1>
           <p className="lead">
-            Send a fingerprint, get back a record. Everything is JSON over HTTPS, so any language works.
+            Put proof on a blockchain without touching one. No wallet, no gas, no Solidity: you send a
+            fingerprint as JSON over HTTPS, and we do the rest.
           </p>
 
           <h2 id="start">Before you start</h2>
@@ -43,19 +48,23 @@ export default function Docs() {
             server: anyone who has it can add records to your account and read them.
           </p>
 
+          <h2 id="quick">The whole thing</h2>
+          <p>
+            This freezes a file and checks it. Put your key in <code>TALLYSTICK_KEY</code> and run it next to
+            a file called <code>invoice.pdf</code>.
+          </p>
+          <CodeTabs samples={samples(api)} />
+          <p>The rest of this page takes it one step at a time.</p>
+
           <h2 id="hash">Hash your data</h2>
           <p>
             A record is a SHA-256 hash of the exact bytes. Hash it yourself, so the data never leaves your
             systems.
           </p>
           <Code
-            label="Node.js"
-            code={`import { createHash } from 'node:crypto'
-import { readFile } from 'node:fs/promises'
-
-const hash = createHash('sha256')
-  .update(await readFile('contract.pdf'))
-  .digest('hex')`}
+            label="In a terminal"
+            code={`# On a Mac, use: shasum -a 256 contract.pdf
+HASH=$(sha256sum contract.pdf | cut -d ' ' -f 1)`}
           />
           <p>
             Changing one byte changes the hash completely. When you record structured data, decide on one way
@@ -68,7 +77,7 @@ const hash = createHash('sha256')
             code={`curl ${api}/v1/records \\
   -H "Authorization: Bearer $TALLYSTICK_KEY" \\
   -H "Content-Type: application/json" \\
-  -d '{"hash": "9f86d081…", "label": "Contract with Ravi", "shared": true}'`}
+  -d "{\\"hash\\": \\"$HASH\\", \\"label\\": \\"Contract with Ravi\\", \\"shared\\": true}"`}
           />
           <p>
             <code>label</code> and <code>shared</code> are optional. The answer is <code>201</code> with the
@@ -91,8 +100,8 @@ const hash = createHash('sha256')
   "shared": true,
   "createdAt": "2026-12-25T08:30:00.000Z",
   "anchoredAt": "2026-12-25T08:34:12.000Z",
-  "network": { "chainId": 84532, "name": "Base Sepolia", "testnet": true, "txUrl": "https://…" },
-  "proof": { "chainId": 84532, "contract": "0x…", "path": ["0x…", "0x…"] }
+  "network": { "chainId": 137, "name": "Polygon", "testnet": false, "txUrl": "https://…" },
+  "proof": { "chainId": 137, "contract": "0x…", "path": ["0x…", "0x…"] }
 }`}
           />
           <p>
@@ -107,9 +116,15 @@ const hash = createHash('sha256')
             label="POST /v1/verify"
             code={`curl ${api}/v1/verify \\
   -H "Content-Type: application/json" \\
-  -d '{"hash": "9f86d081…"}'
-
-{ "status": "verified", "anchoredAt": "2026-12-25T08:34:12.000Z", "network": { … } }`}
+  -d "{\\"hash\\": \\"$HASH\\"}"`}
+          />
+          <Code
+            label="The answer"
+            code={`{
+  "status": "verified",
+  "anchoredAt": "2026-12-25T08:34:12.000Z",
+  "network": { "chainId": 137, "name": "Polygon", "testnet": false, "txUrl": "https://…" }
+}`}
           />
           <p>
             <code>status</code> is <code>verified</code>, <code>pending</code> or <code>not_found</code>.
@@ -125,15 +140,19 @@ const hash = createHash('sha256')
           <Code
             label="With viem"
             code={`import { createPublicClient, http, parseAbi } from 'viem'
-import { baseSepolia } from 'viem/chains'
+import { baseSepolia, polygon } from 'viem/chains'
 
-const client = createPublicClient({ chain: baseSepolia, transport: http() })
+// The record says which network it is on
+const { hash, proof } = record
+const chain = proof.chainId === polygon.id ? polygon : baseSepolia
+const client = createPublicClient({ chain, transport: http() })
 const time = await client.readContract({
   address: proof.contract,
   abi: parseAbi(['function verify(bytes32 hash, bytes32[] path) view returns (uint64)']),
   functionName: 'verify',
   args: [hash, proof.path],
-})`}
+})
+console.log(time ? new Date(Number(time) * 1000) : 'No match')`}
           />
           <p>
             Use the contract address you know to be ours. Anyone can publish a contract that says yes to

@@ -528,6 +528,20 @@ dialog::backdrop {
 .code .button:hover {
   background: #2f2678;
 }
+.code-tabs {
+  --tint: #2f2678;
+  --muted: #bdb7ea;
+  --ink: #fff;
+  color-scheme: dark;
+}
+.code-tabs figcaption {
+  flex-wrap: wrap;
+  padding: 14px 14px 6px;
+}
+.code-tabs legend {
+  position: absolute;
+  clip-path: inset(50%);
+}
 .code pre:focus-visible {
   outline-color: #ffc247;
   outline-offset: -4px;

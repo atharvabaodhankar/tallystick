@@ -97,6 +97,8 @@ test('every page passes axe in both themes and fits a 360px screen', async ({ pa
   async function visit(path: string) {
     await page.goto(path)
     await expect(page.locator('h1').first()).toBeAttached()
+    // The page can arrive hidden, a moment before it replaces the loading placeholder
+    await expect(page.locator('.skeleton')).toHaveCount(0)
     await check(path)
   }
 

@@ -1,8 +1,10 @@
-import '@fontsource-variable/schibsted-grotesk'
-import '@fontsource-variable/spline-sans-mono'
+import '@fontsource/bagel-fat-one/400.css'
+import '@fontsource-variable/figtree'
+import '@fontsource/dm-mono/400.css'
 import './styles/base.css'
 import './styles/components.css'
 import './styles/site.css'
+import './styles/landing.css'
 import './styles/app.css'
 import type { Metadata, Viewport } from 'next'
 import { cookies } from 'next/headers'
@@ -14,16 +16,16 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     // Absent only while building; pages are rendered per request
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
-    title: { default: 'Tallystick: prove your data never changed', template: '%s · Tallystick' },
+    title: { default: 'Tallystick: freeze any file, prove it never changed', template: '%s · Tallystick' },
     description:
-      'Record a fingerprint of any file or data on a public blockchain, and let anyone check later that a copy still matches.',
+      'Freeze any photo, contract or document. If anyone changes even one letter later, you can show which copy is the original. No tech skills needed.',
   }
 }
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F7F4F7' },
-    { media: '(prefers-color-scheme: dark)', color: '#1B0E18' },
+    { media: '(prefers-color-scheme: light)', color: '#FFFFFF' },
+    { media: '(prefers-color-scheme: dark)', color: '#120D3B' },
   ],
 }
 

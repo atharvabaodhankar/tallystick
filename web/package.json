@@ -11,8 +11,9 @@
     "e2e": "playwright test"
   },
   "dependencies": {
-    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
-    "@fontsource-variable/spline-sans-mono": "^5.3.1",
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource/bagel-fat-one": "^5.3.1",
+    "@fontsource/dm-mono": "^5.3.1",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.121.0",
     "next": "^16.5.3",

@@ -16,12 +16,7 @@ export function RecordTitle({ id, label, name }: { id: string; label: string | n
     return (
       <header className="record-title">
         <h1>{name}</h1>
-        <button
-          type="button"
-          className="icon-button"
-          onClick={() => setEditing(true)}
-          aria-label="Edit label"
-        >
+        <button type="button" className="icon-button" onClick={() => setEditing(true)} aria-label="Rename">
           <Edit />
         </button>
       </header>
@@ -43,7 +38,7 @@ export function RecordTitle({ id, label, name }: { id: string; label: string | n
     >
       <h1 className="sr-only">{name}</h1>
       {/* biome-ignore lint/a11y/noAutofocus: the person just pressed Edit */}
-      <input name="label" aria-label="Label" defaultValue={label ?? ''} maxLength={120} autoFocus />
+      <input name="label" aria-label="Name" defaultValue={label ?? ''} maxLength={120} autoFocus />
       <button type="submit" className="button button-primary" disabled={pending}>
         {pending ? 'Saving…' : 'Save'}
       </button>
@@ -65,7 +60,7 @@ export function ShareProof({ id, shared, url }: { id: string; shared: boolean; u
       <Switch
         checked={on}
         label="Share proof by link"
-        hint="Shows the label, the fingerprint and the dates."
+        hint="They see its name, fingerprint and dates, not the file."
         saved={saved && 'Saved'}
         onChange={async (value) => {
           setOn(value)

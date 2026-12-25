@@ -4,7 +4,7 @@ import { Time } from '@/components/time'
 import { api } from '@/lib/api'
 import type { ApiKey } from '@/lib/types'
 
-export const metadata = { title: 'API keys' }
+export const metadata = { title: 'For developers' }
 
 export default async function KeysPage() {
   const { keys } = await api<{ keys: ApiKey[] }>('/v1/keys')
@@ -14,9 +14,9 @@ export default async function KeysPage() {
     <>
       <header className="page-head">
         <div>
-          <h1>API keys</h1>
+          <h1>For developers</h1>
           <p>
-            Let your own apps add and read records. <Link href="/docs">How to use a key</Link>
+            An API key lets your own app or website freeze files. <Link href="/docs">How to use a key</Link>
           </p>
         </div>
         <NewKey />

@@ -1,10 +1,10 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
-import { addFile, file, onChain, signUp } from './helpers'
+import { addFile, file, frozen, signUp } from './helpers'
 
 const background = (page: Page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor)
-const LIGHT = 'rgb(247, 244, 247)'
-const DARK = 'rgb(27, 14, 24)'
+const LIGHT = 'rgb(255, 255, 255)'
+const DARK = 'rgb(18, 13, 59)'
 
 test('theme follows the device until one is chosen, and is right on first paint', async ({ page }) => {
   await signUp(page)
@@ -43,13 +43,36 @@ test('density and time zone apply to lists', async ({ page }) => {
   await expect(time).toHaveText(expected)
 })
 
-test('the landing page shows a changed copy not fitting', async ({ page }) => {
+test('the landing page melts a changed copy', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByText('The halves fit.')).toBeVisible()
-  await page.getByLabel(/Your copy/).fill('Invoice 2041: 13 desks, paid in full on 14 March.')
-  await expect(page.getByText('The halves don’t fit.')).toBeVisible()
-  await page.getByRole('button', { name: 'Put it back' }).click()
-  await expect(page.getByText('The halves fit.')).toBeVisible()
+  await expect(page.getByText('Still frozen. This is the original.')).toBeVisible()
+  await page.getByLabel('Edit this invoice').fill('Invoice 2041: 13 desks, paid in full on 14 March.')
+  await expect(page.getByText('It melted. This isn’t the original anymore.')).toBeVisible()
+  await page.getByRole('button', { name: 'Undo my change' }).click()
+  await expect(page.getByText('Still frozen. This is the original.')).toBeVisible()
+})
+
+test('the ice pops can be thrown, and rest when motion is reduced', async ({ page }) => {
+  await page.goto('/')
+  const pop = page.locator('.pile > div').first()
+  const at = () => pop.evaluate((el) => el.getBoundingClientRect().x)
+  // Wait until the pile has settled
+  let last = Number.NaN
+  await expect(async () => {
+    const now = await at()
+    const still = Math.abs(now - last) < 0.5
+    last = now
+    expect(still).toBe(true)
+  }).toPass({ intervals: [600] })
+  const box = (await pop.boundingBox()) as { x: number; y: number; width: number; height: number }
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(box.x + 300, box.y - 60, { steps: 8 })
+  await expect.poll(async () => (await at()) - box.x).toBeGreaterThan(60)
+  await page.mouse.up()
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect.poll(() => pop.evaluate((el) => el.style.transform)).toBe('')
 })
 
 test('every page passes axe in both themes and fits a 360px screen', async ({ page }) => {
@@ -82,7 +105,7 @@ test('every page passes axe in both themes and fits a 360px screen', async ({ pa
   }
   await page.goto('/verify')
   await page.getByLabel('Choose a file to check').setInputFiles(file('x.txt', 'never recorded'))
-  await expect(page.getByRole('heading', { name: 'No match on record' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'No match found' })).toBeVisible()
   await check('/verify with a result')
 
   await signUp(page)
@@ -99,7 +122,7 @@ test('every page passes axe in both themes and fits a 360px screen', async ({ pa
   const record = page.url()
   await visit('/app') // while something is waiting
   await page.goto(record)
-  await onChain(page)
+  await frozen(page)
   await page.getByRole('switch', { name: 'Share proof by link' }).click()
   await page.getByLabel('Check your copy').setInputFiles(file('other.txt', 'other'))
   await expect(page.getByText('other.txt does not match.')).toBeVisible()
@@ -111,7 +134,7 @@ test('every page passes axe in both themes and fits a 360px screen', async ({ pa
   await visit('/app/records/none')
 
   await page.goto('/app/records')
-  await page.getByRole('button', { name: 'Add record' }).click()
+  await page.getByRole('button', { name: 'Freeze a file' }).click()
   await page.getByLabel('Choose files').setInputFiles(file('new.txt', 'new'))
   await check('add dialog')
   await page.keyboard.press('Escape')

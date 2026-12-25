@@ -11,8 +11,9 @@ export async function SiteShell({ children }: { children: ReactNode }) {
   const signedIn = Boolean(await sessionToken())
   const links = (
     <>
+      <Link href="/#examples">Examples</Link>
+      <Link href="/#how">How it works</Link>
       <Link href="/verify">Check a file</Link>
-      <Link href="/docs">Docs</Link>
       {!signedIn && <Link href="/sign-in">Sign in</Link>}
     </>
   )
@@ -20,12 +21,12 @@ export async function SiteShell({ children }: { children: ReactNode }) {
     <div className="site">
       <header className="site-head">
         <Link href="/" className="site-logo" aria-label="Tallystick home">
-          <Logo size={26} />
+          <Logo size={42} />
         </Link>
         <nav className="site-nav" aria-label="Main">
           {links}
         </nav>
-        <Link className="button button-primary button-small" href={signedIn ? '/app' : '/sign-up'}>
+        <Link className="button button-primary" href={signedIn ? '/app' : '/sign-up'}>
           {signedIn ? 'Open app' : 'Get started'}
         </Link>
         <Menu className="site-menu" label="Menu" button={<MenuIcon />}>
@@ -34,11 +35,11 @@ export async function SiteShell({ children }: { children: ReactNode }) {
       </header>
       <main id="main">{children}</main>
       <footer className="site-foot">
-        <p>Tallystick keeps fingerprints, never your files.</p>
+        <p>We keep fingerprints, never your files.</p>
         <nav aria-label="Footer">
           <Link href="/verify">Check a file</Link>
-          <Link href="/docs">Docs</Link>
-          <Link href="/docs#limits">What a proof shows</Link>
+          <Link href="/#questions">Questions</Link>
+          <Link href="/docs">For developers</Link>
         </nav>
         <ThemeSwitch iconsOnly />
       </footer>

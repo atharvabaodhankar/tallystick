@@ -6,7 +6,7 @@ import type { SharedRecord, VerifyResult } from '@/lib/types'
 import { verifyHash } from '@/lib/verify'
 import { Drop } from './drop'
 import { External, File as FileIcon, Text } from './icons'
-import { mismatches, Tally } from './tally'
+import { Pop } from './pop'
 import { Time } from './time'
 import { Notice, Segmented } from './ui'
 
@@ -47,7 +47,7 @@ export function Checker({ apiUrl }: { apiUrl: string }) {
       if (typeof value.contract !== 'string' || !Array.isArray(value.path)) throw new Error()
       setProof({ name: file.name, value })
     } catch {
-      setError(`${file.name} is not a proof file. Download one from a record’s page.`)
+      setError(`${file.name} is not a proof file. You can download one from a frozen file’s page.`)
     }
   }
 
@@ -96,40 +96,42 @@ export function Checker({ apiUrl }: { apiUrl: string }) {
 
       {outcome && (
         <section className={`verdict verdict-${outcome.result.status}`} aria-labelledby="verdict">
-          <Tally hash={outcome.hash} state={outcome.result.status === 'verified' ? 'joined' : 'waiting'} />
+          <Pop hash={outcome.hash} state={outcome.result.status === 'verified' ? 'joined' : 'waiting'} />
           <h2 id="verdict" tabIndex={-1} ref={heading}>
             {outcome.result.status === 'verified' && 'It matches'}
-            {outcome.result.status === 'pending' && 'On its way to the chain'}
-            {outcome.result.status === 'not_found' && 'No match on record'}
+            {outcome.result.status === 'pending' && 'Still freezing'}
+            {outcome.result.status === 'not_found' && 'No match found'}
           </h2>
           {outcome.result.status === 'verified' && outcome.result.anchoredAt && (
             <p>
-              <strong>{outcome.name}</strong> is exactly what was recorded on {outcome.result.network.name} at{' '}
+              <strong>{outcome.name}</strong> is exactly the same as the file frozen on{' '}
               <Time value={outcome.result.anchoredAt} />.
             </p>
           )}
           {outcome.result.status === 'pending' && (
             <p>
-              <strong>{outcome.name}</strong> has been added but its record is not on the chain yet. Check
-              again in a few minutes.
+              <strong>{outcome.name}</strong> was added a moment ago and isn’t frozen yet. Check again in a
+              few minutes.
             </p>
           )}
           {outcome.result.status === 'not_found' && (
             <p>
-              Nothing on {outcome.result.network.name} matches <strong>{outcome.name}</strong>. Either it was
-              never recorded, or it has changed since. Opening and re-saving a file can change it.
+              We couldn’t find a frozen file that matches <strong>{outcome.name}</strong>. Either it was never
+              frozen, or something in it has changed. Even opening a file and saving it again can change it.
             </p>
           )}
           {outcome.result.network.testnet && outcome.result.status === 'verified' && (
-            <p className="field-hint">This is a test network. Treat it as a trial, not as evidence.</p>
+            <p className="field-hint">
+              This is a practice proof on a test network, so don’t rely on it as evidence.
+            </p>
           )}
           {outcome.result.network.txUrl && (
             <a className="button" href={outcome.result.network.txUrl} target="_blank" rel="noreferrer">
-              View the transaction <External size={16} title="Opens in a new tab" />
+              See it in the public book <External size={16} title="Opens in a new tab" />
             </a>
           )}
           <details className="fingerprint">
-            <summary>Fingerprint (SHA-256)</summary>
+            <summary>Show the fingerprint</summary>
             <code>{outcome.hash}</code>
           </details>
         </section>
@@ -138,8 +140,8 @@ export function Checker({ apiUrl }: { apiUrl: string }) {
       <details className="proof-file">
         <summary>I have a proof file</summary>
         <p>
-          A proof file lets the check go straight to the blockchain, without looking anything up in our
-          database. Choose it here, then check your file or text above.
+          If someone sent you a proof file, choose it here, then check your file or text above. We’ll look it
+          up straight in the public book.
         </p>
         <label className="button button-file">
           {proof ? 'Choose a different proof' : 'Choose proof file'}
@@ -169,23 +171,25 @@ export function CompareFile({ hash, state }: { hash: string; state: 'joined' | '
   const same = result?.hash === hash
   return (
     <div className="compare">
-      <Tally
-        hash={result?.hash ?? hash}
-        against={hash}
-        state={result ? (same ? 'joined' : 'apart') : state}
-      />
+      <div className="pop-stage">
+        <Pop
+          hash={result?.hash ?? hash}
+          against={hash}
+          state={result ? (same ? 'joined' : 'apart') : state}
+        />
+      </div>
       <div aria-live="polite" className="compare-out">
         {error && <Notice>{error}</Notice>}
         {result && !error && (
           <Notice tone={same ? 'good' : 'bad'}>
             {same ? (
               <p>
-                <strong>{result.name} matches.</strong> It is identical to the recorded original.
+                <strong>{result.name} matches.</strong> It’s exactly the same as the frozen original.
               </p>
             ) : (
               <p>
-                <strong>{result.name} does not match.</strong> {mismatches(result.hash, hash)} of 32 notches
-                differ, so it is a different file or it has been changed.
+                <strong>{result.name} does not match.</strong> It’s a different file, or something in it has
+                changed.
               </p>
             )}
           </Notice>

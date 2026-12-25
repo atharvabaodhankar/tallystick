@@ -4,7 +4,7 @@ import { SiteShell } from '@/components/site-shell'
 import { env } from '@/lib/env'
 
 export const metadata = {
-  title: 'Docs',
+  title: 'For developers',
   description: 'Record and check proofs from your own app with a small HTTP API.',
 }
 
@@ -32,7 +32,7 @@ export default function Docs() {
           ))}
         </nav>
         <article className="prose">
-          <h1>Docs</h1>
+          <h1>For developers</h1>
           <p className="lead">
             Send a fingerprint, get back a record. Everything is JSON over HTTPS, so any language works.
           </p>
@@ -68,7 +68,7 @@ const hash = createHash('sha256')
             code={`curl ${api}/v1/records \\
   -H "Authorization: Bearer $TALLYSTICK_KEY" \\
   -H "Content-Type: application/json" \\
-  -d '{"hash": "9f86d081…", "label": "Contract with Asha", "shared": true}'`}
+  -d '{"hash": "9f86d081…", "label": "Contract with Ravi", "shared": true}'`}
           />
           <p>
             <code>label</code> and <code>shared</code> are optional. The answer is <code>201</code> with the
@@ -86,7 +86,7 @@ const hash = createHash('sha256')
             code={`{
   "id": "0b8e6f0c-…",
   "hash": "0x9f86d081…",
-  "label": "Contract with Asha",
+  "label": "Contract with Ravi",
   "status": "anchored",
   "shared": true,
   "createdAt": "2026-12-25T08:30:00.000Z",

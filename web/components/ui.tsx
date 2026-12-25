@@ -2,16 +2,16 @@
 
 import { type ComponentProps, type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { useFormStatus } from 'react-dom'
-import { Check, Close, Copy, Eye, EyeOff, OnChain, Waiting, Warning } from './icons'
+import { Check, Close, Copy, Eye, EyeOff, Frozen, Info, Waiting, Warning } from './icons'
 
 export function Status({ status }: { status: 'pending' | 'anchored' }) {
   return status === 'anchored' ? (
     <span className="status status-good">
-      <OnChain size={16} /> On chain
+      <Frozen size={18} /> Frozen
     </span>
   ) : (
     <span className="status status-wait">
-      <Waiting size={16} /> Waiting
+      <Waiting size={18} /> Freezing
     </span>
   )
 }
@@ -95,7 +95,7 @@ export function Submit({ children, busy, ...props }: { busy: string } & Componen
 export function Notice({ tone = 'bad', children }: { tone?: 'bad' | 'good' | 'info'; children: ReactNode }) {
   return (
     <div className={`notice notice-${tone}`} role={tone === 'bad' ? 'alert' : 'status'}>
-      {tone === 'good' ? <Check /> : <Warning />}
+      {tone === 'good' ? <Check /> : tone === 'info' ? <Info /> : <Warning />}
       <div>{children}</div>
     </div>
   )

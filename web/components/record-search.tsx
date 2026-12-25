@@ -39,8 +39,8 @@ export function RecordSearch({ q }: { q: string }) {
       <input
         id="record-search"
         type="search"
-        aria-label="Search records"
-        placeholder="Label or hash"
+        aria-label="Search my files"
+        placeholder="Search by name"
         value={value}
         onChange={(e) => setValue(e.target.value)}
       />

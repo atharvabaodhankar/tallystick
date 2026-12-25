@@ -23,14 +23,14 @@ export const file = (name: string, content: string) => ({
 /** Adds one file from anywhere in the app and lands on its record page. */
 export async function addFile(page: Page, upload: ReturnType<typeof file>) {
   await page
-    .getByRole('button', { name: /^Add (your first )?record$/ })
+    .getByRole('button', { name: /^Freeze (a|your first) file$/ })
     .first()
     .click()
-  const dialog = page.getByRole('dialog', { name: 'Add records' })
+  const dialog = page.getByRole('dialog', { name: 'Freeze files' })
   await dialog.getByLabel('Choose files').setInputFiles(upload)
-  await dialog.getByRole('button', { name: 'Add record', exact: true }).click()
+  await dialog.getByRole('button', { name: 'Freeze it', exact: true }).click()
   await expect(page.getByRole('heading', { level: 1, name: upload.name })).toBeVisible()
 }
 
-export const onChain = (page: Page) =>
-  expect(page.locator('.record-status').getByText('On chain')).toBeVisible({ timeout: 40_000 })
+export const frozen = (page: Page) =>
+  expect(page.locator('.record-status').getByText('Frozen', { exact: true })).toBeVisible({ timeout: 40_000 })

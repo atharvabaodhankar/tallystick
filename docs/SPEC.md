@@ -2,8 +2,7 @@
 
 Working name. A tally stick was split in two and each party kept half; the halves only fit
 if nobody changed the notches. That is the product: you keep the data, the chain keeps the
-other half. Public code says "proof", "record", "network", never "merkle" or "anchor" in UI
-copy (UI: "Waiting" / "On chain").
+other half. The interface shows it as a twin ice pop. Words are in brand.md.
 
 ## Auth
 
@@ -46,45 +45,13 @@ Databases on localhost:5432 (postgres/postgres): `tally_test` (API tests), `tall
 
 - Public: `/` landing, `/verify`, `/docs`, `/p/[id]` shared proof (prints as a certificate),
   `/sign-in`, `/sign-up`
-- App: `/app` overview, `/app/records` (search, filter, export, add by file, several files, or
+- App: `/app` home, `/app/records` (search, filter, export, add by file, several files, or
   text), `/app/records/[id]`, `/app/keys`, `/app/settings` (profile, password, appearance:
   theme, density, time zone; sharing default)
 - Command menu (Ctrl/Cmd K) and a few keyboard shortcuts
 - Files are hashed in the browser. The UI says so where it matters.
 
-## Look
+## Look, icons and words
 
-Rich, calm, familiar. Layout and behaviour follow conventions people know from GitHub, Claude,
-Gemini, Linear and Stripe; the identity comes from colour, type and the tally.
-
-Signature: **the tally**. A hash's 32 bytes drawn as 32 notch depths along a bar split in two:
-upper half yours, lower half the chain's. If the data matches, the halves close; if not, they
-stay apart and the mismatched notches show. Landing hero is a live version with real SHA-256.
-A small one identifies each record in lists. Boldness is spent here; everything else is quiet.
-
-| Token          | Light   | Dark    |
-| -------------- | ------- | ------- |
-| bg             | #F7F4F7 | #1B0E18 |
-| surface        | #FFFFFF | #261521 |
-| raised         | #FFFFFF | #321D2C |
-| ink            | #24101E | #F6ECF2 |
-| muted          | #6C5866 | #BBA3B3 |
-| line           | #E0D6DE | #452C3D |
-| plum (primary) | #5A1846 | #E3B7D3 |
-| on-plum        | #FFFFFF | #2B0A22 |
-| brass          | #8A6212 | #E0B252 |
-| good           | #1B6B4A | #6FD0A2 |
-| bad            | #B3261E | #FF9C92 |
-
-Adjust a value if contrast fails WCAG AA; no gradients as decoration. Type: Schibsted Grotesk
-(`@fontsource-variable/schibsted-grotesk`), Spline Sans Mono for hashes and code only.
-Sentence case. No all-caps labels, no eyebrows, no arrows glued to button text.
-
-## Icons (ours, not a library)
-
-`icons.tsx` exports React components taking `{size?=20, className?, title?}`, `currentColor`,
-decorative (`aria-hidden`) unless `title` is set. Names: Overview, Records, Key, Settings,
-Verify, Docs, Search, Plus, Upload, File, Text, Copy, Check, Close, Waiting, OnChain, Mismatch,
-Share, Link, Download, Print, External, More, ChevronDown, ChevronRight, ArrowLeft, Menu, Sun,
-Moon, System, User, SignOut, Eye, EyeOff, Edit, Trash, Filter, Command, GitHub, Warning, Info,
-Lock. `logo.tsx` exports `LogoMark` and `Logo` (mark plus wordmark).
+See [brand.md](brand.md) for colors, type, icons and wording, and [design.md](design.md) for how the
+interface behaves.

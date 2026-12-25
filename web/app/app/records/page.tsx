@@ -8,12 +8,12 @@ import { Notice } from '@/components/ui'
 import { api } from '@/lib/api'
 import type { ProofRecord } from '@/lib/types'
 
-export const metadata = { title: 'Records' }
+export const metadata = { title: 'My files' }
 
 const filters = [
   { value: '', label: 'All' },
-  { value: 'pending', label: 'Waiting' },
-  { value: 'anchored', label: 'On chain' },
+  { value: 'pending', label: 'Freezing' },
+  { value: 'anchored', label: 'Frozen' },
 ]
 
 const one = (value: string | string[] | undefined) => (typeof value === 'string' ? value : '')
@@ -39,12 +39,12 @@ export default async function RecordsPage({ searchParams }: PageProps<'/app/reco
     <>
       {records.some((r) => r.status === 'pending') && <AutoRefresh />}
       <header className="page-head">
-        <h1>Records</h1>
+        <h1>My files</h1>
         <AddButton />
       </header>
       {added > 0 && (
         <Notice tone="good">
-          {added === 1 ? '1 record is' : `${added} records are`} saved and will be on the chain in a few
+          {added === 1 ? 'Your file is' : `Your ${added} files are`} saved and will be frozen in a few
           minutes.
         </Notice>
       )}
@@ -68,21 +68,19 @@ export default async function RecordsPage({ searchParams }: PageProps<'/app/reco
         )}
       </div>
       {records.length > 0 ? (
-        <RecordList records={records} caption="Records" />
+        <RecordList records={records} caption="My files" />
       ) : filtered ? (
         <div className="empty">
-          <h2>No matching records</h2>
-          <p>
-            Search looks at labels and the start of a hash{status ? ', within the status you picked' : ''}.
-          </p>
+          <h2>No matching files</h2>
+          <p>Try part of the file’s name{status ? ', or look under All' : ''}.</p>
           <Link className="button" href="/app/records">
             Clear search and filters
           </Link>
         </div>
       ) : (
         <div className="empty">
-          <h2>No records yet</h2>
-          <p>Add a file or some text, and its proof will show up here.</p>
+          <h2>No files yet</h2>
+          <p>Freeze a file or some text, and its proof will show up here.</p>
         </div>
       )}
       {(before || nextBefore) && (
@@ -94,7 +92,7 @@ export default async function RecordsPage({ searchParams }: PageProps<'/app/reco
           )}
           {nextBefore && (
             <Link className="button" href={link({ before: nextBefore })}>
-              Older records
+              Older files
             </Link>
           )}
         </nav>

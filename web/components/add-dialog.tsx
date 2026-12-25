@@ -6,7 +6,7 @@ import { hashFile, sha256 } from '@/lib/hash'
 import { addRecord } from '@/lib/record-actions'
 import { Drop } from './drop'
 import { Close, File as FileIcon, Text } from './icons'
-import { Tally } from './tally'
+import { Pop } from './pop'
 import { Notice, Segmented, Switch } from './ui'
 
 type Item = {
@@ -72,7 +72,7 @@ export function AddDialog({
       if (!text) return setError('Type or paste the text first.')
       list = [{ key: nextKey.current++, label: label.trim(), hash: await sha256(text) }]
     } else if (!list.length) {
-      return setError(items.length ? 'None of these files can be added.' : 'Choose at least one file first.')
+      return setError(items.length ? 'None of these files can be frozen.' : 'Choose at least one file first.')
     }
     setSaving(true)
     setError(null)
@@ -97,7 +97,7 @@ export function AddDialog({
     }
     setSaving(false)
     if (failed) {
-      if (mode === 'files') setError(`${failed} of ${list.length} could not be added. Try those again.`)
+      if (mode === 'files') setError(`${failed} of ${list.length} could not be saved. Try those again.`)
       router.refresh()
       return
     }
@@ -113,7 +113,7 @@ export function AddDialog({
   return (
     <div className="stack">
       <Segmented
-        legend="What to record"
+        legend="What to freeze"
         name="add"
         value={mode}
         onChange={(m) => {
@@ -133,13 +133,13 @@ export function AddDialog({
               {items.map((item) => (
                 <li key={item.key}>
                   {item.hash ? (
-                    <Tally hash={item.hash} size="sm" state="waiting" />
+                    <Pop hash={item.hash} size="sm" state="waiting" />
                   ) : (
-                    <span className="tally-sm bone" />
+                    <span className="pop-sm bone" />
                   )}
                   <div className="add-name">
                     <input
-                      aria-label="Label"
+                      aria-label="Name"
                       maxLength={MAX_LABEL}
                       value={item.label}
                       disabled={Boolean(item.state)}
@@ -148,7 +148,7 @@ export function AddDialog({
                     {(item.error || item.state) && (
                       <p className={item.error ? 'field-error' : 'field-hint'}>
                         {item.error ??
-                          { saving: 'Adding…', added: 'Added', existed: 'Already on record' }[
+                          { saving: 'Saving…', added: 'Saved', existed: 'Already frozen' }[
                             item.state ?? 'added'
                           ]}
                       </p>
@@ -175,11 +175,12 @@ export function AddDialog({
             <label htmlFor="add-text">Text</label>
             <textarea id="add-text" rows={5} value={text} onChange={(e) => setText(e.target.value)} />
             <p className="field-hint">
-              Only its fingerprint is saved, so keep your own copy. You need the exact text to prove it later.
+              We only save its fingerprint, so keep your own copy. You need the exact same text to prove it
+              later.
             </p>
           </div>
           <div className="field">
-            <label htmlFor="add-label">Label (optional)</label>
+            <label htmlFor="add-label">Name (optional)</label>
             <input
               id="add-label"
               maxLength={MAX_LABEL}
@@ -193,7 +194,7 @@ export function AddDialog({
         checked={shared}
         onChange={setShared}
         label="Share proof by link"
-        hint="Anyone with the link sees the label, the fingerprint and the dates."
+        hint="Anyone with the link sees the file’s name, its fingerprint and the dates. They can’t see the file."
       />
       {error && <Notice>{error}</Notice>}
       <footer className="dialog-foot">
@@ -202,12 +203,12 @@ export function AddDialog({
         </button>
         <button type="button" className="button button-primary" onClick={save} disabled={saving || hashing}>
           {saving
-            ? 'Adding…'
+            ? 'Saving…'
             : hashing
               ? 'Reading files…'
               : ready > 1 && mode === 'files'
-                ? `Add ${ready} records`
-                : 'Add record'}
+                ? `Freeze ${ready} files`
+                : 'Freeze it'}
         </button>
       </footer>
     </div>

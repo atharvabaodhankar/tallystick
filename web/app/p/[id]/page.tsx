@@ -35,16 +35,16 @@ export default async function SharedProof({ params }: PageProps<'/p/[id]'>) {
         <p className="lead">
           {done && record.anchoredAt ? (
             <>
-              The fingerprint below was written to {network.name} at <Time value={record.anchoredAt} />. A
-              file that matches it has not changed since.
+              This file was frozen on <Time value={record.anchoredAt} />. Got a copy? Check it below. If it
+              matches, nothing in it has changed since then.
             </>
           ) : (
-            <>This was added and is waiting to be written to {network.name}, usually within a few minutes.</>
+            <>This file is still freezing. It usually takes a few minutes.</>
           )}
         </p>
         {network.testnet && (
           <p className="testnet">
-            {network.name} is a test network. Treat this proof as a trial, not as evidence.
+            This is a practice proof on a test network ({network.name}), so don’t rely on it as evidence.
           </p>
         )}
         <CompareFile hash={record.hash} state={done ? 'joined' : 'waiting'} />
@@ -56,7 +56,7 @@ export default async function SharedProof({ params }: PageProps<'/p/[id]'>) {
             </dd>
           </div>
           <div>
-            <dt>Fingerprint (SHA-256)</dt>
+            <dt>Fingerprint</dt>
             <dd>
               <code>{record.hash}</code>
             </dd>
@@ -69,7 +69,7 @@ export default async function SharedProof({ params }: PageProps<'/p/[id]'>) {
           </div>
           {record.proof && (
             <div>
-              <dt>Contract</dt>
+              <dt>Contract address</dt>
               <dd>
                 <code>{record.proof.contract}</code>
               </dd>
@@ -84,7 +84,7 @@ export default async function SharedProof({ params }: PageProps<'/p/[id]'>) {
           <PrintButton />
           {network.txUrl && (
             <a className="button" href={network.txUrl} target="_blank" rel="noreferrer">
-              View the transaction <External size={16} title="Opens in a new tab" />
+              See it in the public book <External size={16} title="Opens in a new tab" />
             </a>
           )}
         </div>

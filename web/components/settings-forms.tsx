@@ -118,8 +118,8 @@ export function Sharing({ initial }: { initial: boolean }) {
     <>
       <Switch
         checked={on}
-        label="Share new records by default"
-        hint="Applies to records you add here. You can change it for each one."
+        label="Share new proofs by default"
+        hint="For files you freeze here. You can change it for each one."
         saved={saved && 'Saved'}
         onChange={async (value) => {
           setOn(value)
@@ -146,7 +146,7 @@ export function Shortcuts() {
     <Switch
       checked={prefs.shortcuts}
       label="Single-key shortcuts"
-      hint="N to add, / to search, ? for the list. Turn off if they get in the way of speech input."
+      hint="N to freeze a file, / to search, ? for the list. Turn off if they get in the way of speech input."
       onChange={(value) => setPref('shortcuts', value)}
     />
   )

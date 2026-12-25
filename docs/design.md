@@ -1,7 +1,7 @@
 # Interface design
 
 The aim is an app that feels known on the first visit. Layout and behaviour borrow conventions
-from products people already use; colour, type and the tally make it ours.
+from products people already use; color, type and the ice pop make it ours.
 
 ## What we took, and from where
 
@@ -12,7 +12,7 @@ from products people already use; colour, type and the tally make it ours.
 | GitHub Primer       | An empty state has a title, one line of help and one main action                                                                  | First run, no results and no keys each get their own copy and action                                                  |
 | Linear              | "Don't compete for attention you haven't earned" and "Structure should be felt not seen"                                          | Sidebar is dimmer than the content, lines are soft, icons are small, lists use rows and not cards                     |
 | Material 3 (Gemini) | Navigation changes with the window: bar at the bottom on small screens, a side panel on large ones                                | Four destinations in a bottom bar under 760px, the same four in the sidebar above it                                  |
-| Gemini              | Motion guides rather than decorates                                                                                               | One animation: the tally closing or opening when a check finishes. Off with reduced motion                            |
+| Gemini              | In the app, motion guides rather than decorates                                                                                   | The ice pop melts or refreezes when a check finishes. Off with reduced motion                                         |
 | Claude              | Account and settings live in one menu at the foot of the sidebar; light, dark or match system                                     | Account menu holds theme, settings and sign out                                                                       |
 | Stripe              | Overview, then list, then detail, each with its own URL; one main action in the page header                                       | Overview, Records, record page. Filters and search live in the URL, so views can be bookmarked                        |
 
@@ -21,10 +21,13 @@ general familiarity, not from a published guideline.
 
 ## Our own decisions
 
-- **The tally is the only decoration.** It always shows real data: 32 bytes, 32 notches. In lists it
-  the first 16 are a quick visual ID; on a check all 32 are the answer. Text always says the same thing.
-- **Plain words.** Record, waiting, on chain, proof. The word "hash" appears where a developer needs
-  it; elsewhere it is a "fingerprint".
+- **The ice pop always shows real data.** The first bytes of the fingerprint set its layers and flavors. In
+  lists it is a quick visual ID; on a check it melts or matches. Two files could look alike, so the answer
+  always comes from comparing fingerprints, and the words always say it too.
+- **The landing page plays, the app stays calm.** Throwable pops, drips and scroll motion live on the landing
+  page. The app keeps the colors and the wobble on buttons, and nothing else moves by itself.
+- **Reduced motion turns all of it off**, including the pile, which then rests where it is drawn.
+- **Plain words.** See the word list in `brand.md`.
 - **Test networks are labelled** on every record and shared page, because a test record is not evidence.
 - **Privacy is stated at the point of worry**, next to the file picker: the file stays on the device.
 - **Preferences are cookies**, so the server renders the right theme and there is no flash.

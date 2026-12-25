@@ -33,7 +33,7 @@ export function Drop({
         if (files.length) onFiles(multiple ? files : files.slice(0, 1))
       }}
     >
-      <Upload size={24} />
+      <Upload size={40} />
       <input
         id={id}
         type="file"
@@ -48,7 +48,7 @@ export function Drop({
       <label htmlFor={id}>{title}</label>
       <p id={`${id}-note`}>
         <span className="drop-hint">or drop {multiple ? 'them' : 'it'} here. </span>
-        Files are read on this device and never uploaded.
+        Your files stay on this device. We never get a copy.
       </p>
       {children}
     </div>

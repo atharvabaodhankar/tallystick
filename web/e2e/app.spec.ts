@@ -1,15 +1,15 @@
 import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
-import { addFile, file, onChain, PASSWORD, signUp } from './helpers'
+import { addFile, file, frozen, PASSWORD, signUp } from './helpers'
 
-test('record a file, see it on chain, share it, and check copies', async ({ page, browser }) => {
+test('freeze a file, see it frozen, share it, and check copies', async ({ page, browser }) => {
   const original = file('contract.txt', `Signed on ${Date.now()}`)
   const changed = file('contract.txt', 'Signed on another day')
 
   await signUp(page)
   await addFile(page, original)
-  await expect(page.locator('.record-status').getByText('Waiting')).toBeVisible()
-  await onChain(page) // updates by itself, no reload
+  await expect(page.locator('.record-status').getByText('Freezing')).toBeVisible()
+  await frozen(page) // updates by itself, no reload
 
   await page.getByLabel('Check your copy').setInputFiles(changed)
   await expect(page.getByText('contract.txt does not match.')).toBeVisible()
@@ -36,7 +36,7 @@ test('record a file, see it on chain, share it, and check copies', async ({ page
   await visitor.getByLabel('Choose a file to check').setInputFiles(original)
   await expect(visitor.getByRole('heading', { name: 'It matches' })).toBeFocused()
   await visitor.getByLabel('Choose a file to check').setInputFiles(changed)
-  await expect(visitor.getByRole('heading', { name: 'No match on record' })).toBeVisible()
+  await expect(visitor.getByRole('heading', { name: 'No match found' })).toBeVisible()
 
   // With the proof file, the answer comes from the chain
   await visitor.getByText('I have a proof file').click()
@@ -56,41 +56,41 @@ test('record a file, see it on chain, share it, and check copies', async ({ page
 
 test('add several files, then search, filter, rename and export', async ({ page }) => {
   await signUp(page)
-  await page.getByRole('button', { name: 'Add your first record' }).click()
-  const dialog = page.getByRole('dialog', { name: 'Add records' })
+  await page.getByRole('button', { name: 'Freeze your first file' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Freeze files' })
   await dialog
     .getByLabel('Choose files')
     .setInputFiles([file('march.csv', `m${Date.now()}`), file('april.csv', `a${Date.now()}`)])
-  await dialog.getByLabel('Label').first().fill('March payroll')
-  await dialog.getByRole('button', { name: 'Add 2 records' }).click()
+  await dialog.getByLabel('Name', { exact: true }).first().fill('March payroll')
+  await dialog.getByRole('button', { name: 'Freeze 2 files' }).click()
 
-  await expect(page.getByText('2 records are saved')).toBeVisible()
+  await expect(page.getByText('Your 2 files are saved')).toBeVisible()
   const rows = page.getByRole('row').filter({ has: page.getByRole('link') })
   await expect(rows).toHaveCount(2)
 
-  await page.getByLabel('Search records').fill('payroll')
+  await page.getByLabel('Search my files').fill('payroll')
   await expect(rows).toHaveCount(1)
   await expect(page).toHaveURL(/q=payroll/)
-  await page.getByLabel('Search records').fill('nothing like this')
-  await expect(page.getByRole('heading', { name: 'No matching records' })).toBeVisible()
+  await page.getByLabel('Search my files').fill('nothing like this')
+  await expect(page.getByRole('heading', { name: 'No matching files' })).toBeVisible()
   await page.getByRole('link', { name: 'Clear search and filters' }).click()
   await expect(rows).toHaveCount(2)
-  await expect(page.getByLabel('Search records')).toHaveValue('')
+  await expect(page.getByLabel('Search my files')).toHaveValue('')
 
   const download = page.waitForEvent('download')
   await page.getByRole('link', { name: 'Export as CSV' }).click()
   expect(await readFile(await (await download).path(), 'utf8')).toContain('March payroll')
 
   await page.getByRole('link', { name: 'march payroll' }).click()
-  await onChain(page)
-  await page.getByRole('button', { name: 'Edit label' }).click()
-  await page.getByRole('textbox', { name: 'Label' }).fill('March payroll, final')
+  await frozen(page)
+  await page.getByRole('button', { name: 'Rename' }).click()
+  await page.getByRole('textbox', { name: 'Name' }).fill('March payroll, final')
   await page.getByRole('button', { name: 'Save' }).click()
   await expect(page.getByRole('heading', { name: 'March payroll, final' })).toBeVisible()
 
   await page.goto('/app/records')
-  await page.getByRole('link', { name: 'Waiting', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'No matching records' })).toBeVisible()
+  await page.getByRole('link', { name: 'Freezing', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'No matching files' })).toBeVisible()
 })
 
 test('add text, and get the existing record when it is added again', async ({ page }) => {
@@ -99,13 +99,16 @@ test('add text, and get the existing record when it is added again', async ({ pa
   const urls: string[] = []
   for (let i = 0; i < 2; i++) {
     await page.goto('/app')
-    await page.getByRole('button', { name: /^Add/ }).first().click()
+    await page
+      .getByRole('button', { name: /^Freeze/ })
+      .first()
+      .click()
     const dialog = page.getByRole('dialog')
     await dialog.getByRole('radio', { name: 'Text' }).check()
-    await dialog.getByRole('button', { name: 'Add record', exact: true }).click()
+    await dialog.getByRole('button', { name: 'Freeze it', exact: true }).click()
     await expect(dialog.getByRole('alert')).toContainText('Type or paste the text first')
     await dialog.getByLabel('Text', { exact: true }).last().fill(text)
-    await dialog.getByRole('button', { name: 'Add record', exact: true }).click()
+    await dialog.getByRole('button', { name: 'Freeze it', exact: true }).click()
     await page.waitForURL(/\/app\/records\/.+/)
     urls.push(page.url())
   }
@@ -151,10 +154,10 @@ test('settings: name, password, sharing default', async ({ page }) => {
   await page.getByRole('button', { name: 'Save name' }).click()
   await expect(page.getByRole('button', { name: 'Account: Asha Rao' })).toBeVisible()
 
-  await page.getByRole('switch', { name: 'Share new records by default' }).click()
+  await page.getByRole('switch', { name: 'Share new proofs by default' }).click()
   await expect(page.getByText('Saved', { exact: true }).last()).toBeVisible()
   await page.getByRole('button', { name: 'Search Ctrl K' }).click()
-  await page.getByRole('option', { name: 'Add records' }).click()
+  await page.getByRole('option', { name: 'Freeze files' }).click()
   await expect(page.getByRole('switch', { name: 'Share proof by link' })).toBeChecked()
   await page.keyboard.press('Escape')
 
@@ -207,9 +210,9 @@ test('command menu and shortcuts work from the keyboard', async ({ page }) => {
   await expect(page).toHaveURL('/app/settings')
 
   await page.keyboard.press('n')
-  await expect(page.getByRole('dialog', { name: 'Add records' })).toBeVisible()
+  await expect(page.getByRole('dialog', { name: 'Freeze files' })).toBeVisible()
   await page.keyboard.press('Escape')
   await page.getByRole('switch', { name: 'Single-key shortcuts' }).click()
   await page.keyboard.press('n')
-  await expect(page.getByRole('dialog', { name: 'Add records' })).toBeHidden()
+  await expect(page.getByRole('dialog', { name: 'Freeze files' })).toBeHidden()
 })

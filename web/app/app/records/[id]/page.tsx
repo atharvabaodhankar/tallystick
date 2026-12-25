@@ -39,7 +39,7 @@ export default async function RecordPage({ params }: PageProps<'/app/records/[id
     <>
       {!done && <AutoRefresh />}
       <Link className="back" href="/app/records">
-        <ArrowLeft size={16} /> Records
+        <ArrowLeft size={16} /> My files
       </Link>
       <RecordTitle id={record.id} label={record.label} name={nameOf(record)} />
       <div className="record-status">
@@ -47,16 +47,16 @@ export default async function RecordPage({ params }: PageProps<'/app/records/[id
         <p role="status">
           {done && record.anchoredAt ? (
             <>
-              Written to {network.name} at <Time value={record.anchoredAt} />
+              Locked in on <Time value={record.anchoredAt} />
             </>
           ) : (
-            <>Saved. It will be written to {network.name} in a few minutes. You can leave this page.</>
+            <>Saved. It will be frozen in a few minutes. You can leave this page.</>
           )}
         </p>
       </div>
       {network.testnet && (
         <p className="testnet">
-          {network.name} is a test network. Treat this proof as a trial, not as evidence.
+          This is a practice proof on a test network ({network.name}), so don’t rely on it as evidence.
         </p>
       )}
 
@@ -71,7 +71,7 @@ export default async function RecordPage({ params }: PageProps<'/app/records/[id
           <ShareProof id={record.id} shared={record.shared} url={`${env.siteUrl}/p/${record.id}`} />
           <section>
             <h2>Proof file</h2>
-            <p>Keep it beside your original. It lets anyone check the match directly on the chain.</p>
+            <p>Keep it next to your original. With both, anyone can check the match, even without us.</p>
             {done ? (
               <a
                 className="button"
@@ -81,16 +81,16 @@ export default async function RecordPage({ params }: PageProps<'/app/records/[id
                 <Download /> Download proof
               </a>
             ) : (
-              <p className="field-hint">Ready once the record is on the chain.</p>
+              <p className="field-hint">Ready once your file is frozen.</p>
             )}
           </section>
         </div>
       </div>
 
-      <h2>Details</h2>
+      <h2>Technical details</h2>
       <dl className="facts">
         <div>
-          <dt>Fingerprint (SHA-256)</dt>
+          <dt>Fingerprint</dt>
           <dd>
             <code>{record.hash}</code>
             <CopyButton value={record.hash} />
@@ -100,24 +100,24 @@ export default async function RecordPage({ params }: PageProps<'/app/records/[id
           <dt>Added</dt>
           <dd>
             <span>
-              <Time value={record.createdAt} />, by {record.source}
+              <Time value={record.createdAt} /> by {record.source === 'Dashboard' ? 'you' : record.source}
             </span>
           </dd>
         </div>
         <div>
-          <dt>Network</dt>
+          <dt>Public book</dt>
           <dd>
             {network.name}
             {network.txUrl && (
               <a href={network.txUrl} target="_blank" rel="noreferrer">
-                View the transaction <External size={16} title="Opens in a new tab" />
+                See the entry <External size={16} title="Opens in a new tab" />
               </a>
             )}
           </dd>
         </div>
         {record.proof && (
           <div>
-            <dt>Contract</dt>
+            <dt>Contract address</dt>
             <dd>
               <code>{record.proof.contract}</code>
               <CopyButton value={record.proof.contract} />

@@ -14,15 +14,15 @@ import { ThemeSwitch } from './theme-switch'
 import { Dialog, Menu } from './ui'
 
 const nav = [
-  { href: '/app', label: 'Overview', Icon: Overview },
-  { href: '/app/records', label: 'Records', Icon: Records },
-  { href: '/app/keys', label: 'API keys', Icon: Key },
+  { href: '/app', label: 'Home', Icon: Overview },
+  { href: '/app/records', label: 'My files', Icon: Records },
+  { href: '/app/keys', label: 'For developers', Icon: Key },
   { href: '/app/settings', label: 'Settings', Icon: Settings },
 ]
 
 const AddContext = createContext<(files?: File[]) => void>(() => {})
 
-export function AddButton({ children = 'Add record' }: { children?: ReactNode }) {
+export function AddButton({ children = 'Freeze a file' }: { children?: ReactNode }) {
   const add = useContext(AddContext)
   return (
     <button type="button" className="button button-primary" onClick={() => add()}>
@@ -102,8 +102,8 @@ export function AppShell({
         }}
       >
         <aside className="side">
-          <Link href="/app" className="site-logo" aria-label="Overview">
-            <Logo size={24} />
+          <Link href="/app" className="site-logo" aria-label="Home">
+            <Logo size={38} />
           </Link>
           <button type="button" className="side-search" onClick={() => setPanel('command')}>
             <Search size={16} /> <span>Search</span> <kbd>Ctrl K</kbd>
@@ -117,7 +117,7 @@ export function AppShell({
                 <Verify /> <span>Check a file</span>
               </Link>
               <Link href="/docs">
-                <Docs /> <span>Docs</span>
+                <Docs /> <span>Developer docs</span>
               </Link>
             </nav>
             <Menu
@@ -142,7 +142,7 @@ export function AppShell({
                 Check a file
               </Link>
               <Link className="menu-item account-extra" href="/docs">
-                Docs
+                Developer docs
               </Link>
               <form action={signOut}>
                 <button type="submit" className="menu-item">
@@ -168,7 +168,7 @@ export function AppShell({
         </nav>
       </div>
 
-      <Dialog open={panel === 'add'} onClose={close('add')} title="Add records">
+      <Dialog open={panel === 'add'} onClose={close('add')} title="Freeze files">
         <AddDialog initialFiles={dropped} shareByDefault={shareByDefault} onClose={close('add')} />
       </Dialog>
       <CommandMenu open={panel === 'command'} onClose={close('command')} onAdd={() => add()} />
@@ -181,13 +181,13 @@ export function AppShell({
             </dd>
           </div>
           <div>
-            <dt>Add records</dt>
+            <dt>Freeze a file</dt>
             <dd>
               <kbd>N</kbd>
             </dd>
           </div>
           <div>
-            <dt>Search records</dt>
+            <dt>Search my files</dt>
             <dd>
               <kbd>/</kbd>
             </dd>

@@ -1,84 +1,275 @@
 import { createHash } from 'node:crypto'
 import Link from 'next/link'
+import {
+  Book,
+  Certificate,
+  Collect,
+  Design,
+  Drip,
+  Flat,
+  Halves,
+  PickFile,
+  Quote,
+  ReadFile,
+  SmallPop,
+  Tray,
+} from '@/components/art'
 import { Code } from '@/components/code'
-import { LiveTally } from '@/components/live-tally'
+import { Copy, Download, Link as LinkIcon, Lock, Plus } from '@/components/icons'
+import { MeltDemo } from '@/components/melt-demo'
+import { Pile } from '@/components/pile'
 import { SiteShell } from '@/components/site-shell'
 
 const original = 'Invoice 2041: 12 desks, paid in full on 14 March.'
+
+const papers = [
+  'Rent agreements',
+  'Invoices',
+  'Photos',
+  'Design work',
+  'Certificates',
+  'Meeting notes',
+  'Exam results',
+  'Medical bills',
+]
+
+const examples = [
+  {
+    Art: Flat,
+    title: 'Moving into a flat',
+    text: 'Take photos on day one and freeze them. When you move out, they help show the scratch on the wall was already there.',
+  },
+  {
+    Art: Quote,
+    title: 'Agreeing on a price',
+    text: 'Freeze the quote you both said yes to. If ₹14,000 becomes ₹40,000 later, you can show which copy is the real one.',
+  },
+  {
+    Art: Certificate,
+    title: 'Giving out certificates',
+    text: 'A college freezes each certificate it gives. An employer can check the file in seconds and spot an edited one.',
+  },
+  {
+    Art: Design,
+    title: 'Showing your design',
+    text: 'Freeze your artwork before you send it to anyone. Later you can show that this exact file existed on that day.',
+  },
+]
+
+const yourSteps = [
+  {
+    Art: PickFile,
+    title: 'Pick a file',
+    text: 'A photo, a PDF, a contract, anything. It stays on your phone or computer. We never get a copy.',
+  },
+  {
+    Art: Tray,
+    title: 'Wait a few minutes',
+    text: 'Freezing usually takes about ten minutes. You can close the page and carry on with your day.',
+  },
+  {
+    Art: Halves,
+    title: 'Share the proof',
+    text: 'Send a link. Anyone can check their copy against yours, and they don’t need an account.',
+  },
+]
+
+const ourSteps = [
+  {
+    Art: ReadFile,
+    title: 'Your browser reads the file',
+    text: 'It happens right on your phone or computer. The file is not uploaded, and we can’t see it.',
+    where: 'On your device',
+  },
+  {
+    Art: SmallPop,
+    title: 'It makes a fingerprint',
+    text: 'A short code made from every letter in the file. Change one letter and the whole code changes. Nobody can turn the code back into your file.',
+    where: 'On your device',
+  },
+  {
+    Art: Collect,
+    title: 'We collect a tray',
+    text: 'Every few minutes we gather all the new fingerprints and lock them in together. We pay the fee for this, not you.',
+    where: 'At Tallystick',
+  },
+  {
+    Art: Book,
+    title: 'It goes in a public book',
+    text: 'That book is called a blockchain. Many computers around the world keep the same copy, so nobody can quietly edit it. Not even us.',
+    where: 'Out in the open',
+  },
+]
+
+const extras = [
+  { Icon: LinkIcon, title: 'Share it with a link', text: 'Or print the proof and keep it with your papers.' },
+  {
+    Icon: Copy,
+    title: 'Freeze many at once',
+    text: 'Add ten photos together. Each one gets its own proof.',
+  },
+  {
+    Icon: Lock,
+    title: 'Your file stays yours',
+    text: 'It never leaves your device, so we can’t see it or lose it.',
+  },
+  {
+    Icon: Download,
+    title: 'It works without us',
+    text: 'Save your proof. It still works even if Tallystick shuts down.',
+  },
+]
+
+const questions = [
+  {
+    q: 'Do I need crypto or a wallet?',
+    a: 'No. You sign up with an email, like any other website. We take care of the blockchain part and pay its fees.',
+  },
+  {
+    q: 'Can other people see my file?',
+    a: 'No. Your file stays on your device. Only its fingerprint, a short code, is public. If your text is very short, like a phone number, someone could guess it, so freeze a longer document instead.',
+  },
+  {
+    q: 'What does a proof really prove?',
+    a: 'That this exact file existed by a certain date and hasn’t changed since. It doesn’t prove who made it, or that what it says is true.',
+  },
+  {
+    q: 'Can I use it in court?',
+    a: 'It can support your case, but rules differ from place to place. Ask a lawyer about yours.',
+  },
+  {
+    q: 'I edited my file on purpose. Now what?',
+    a: 'Just freeze the new version too. Each version keeps its own proof and date.',
+  },
+]
 
 export default function Home() {
   const hash = `0x${createHash('sha256').update(original).digest('hex')}`
   return (
     <SiteShell>
-      <section className="hero">
-        <div className="hero-in">
-          <h1>Keep the file. Prove it never changed.</h1>
-          <p className="hero-lead">
-            Tallystick records a fingerprint of your data on a public blockchain. Later, anyone can check that
-            a copy still matches. You never touch a wallet, gas fees or a contract.
+      <div className="landing">
+        <section className="hero">
+          <h1>
+            Freeze any file. <br />
+            Prove it never changed.
+          </h1>
+          <p>
+            If anyone changes even one letter later, you’ll know, and you can show it. You don’t need any tech
+            skills.
           </p>
           <div className="actions">
             <Link className="button button-primary button-large" href="/sign-up">
-              Create an account
+              Freeze a file
             </Link>
-            <Link className="button button-large" href="/verify">
-              Check a file
-            </Link>
+            <a className="button button-large" href="#try">
+              Try it first
+            </a>
           </div>
-          <LiveTally original={original} originalHash={hash} />
-        </div>
-      </section>
+          <Pile />
+        </section>
 
-      <section className="band">
-        <div className="wide split">
-          <div>
-            <h2>One record, two halves</h2>
-            <p>
-              Traders once cut notches across a stick, split it, and each kept a half. Nobody could alter one
-              side without it showing. This works the same way.
-            </p>
+        <section id="try" className="try paint">
+          <Drip from="var(--drip)" />
+          <MeltDemo original={original} originalHash={hash} />
+        </section>
+
+        <div className="belt">
+          <div className="belt-in">
+            {[false, true].map((copy) => (
+              <ul key={String(copy)} aria-hidden={copy || undefined}>
+                {papers.map((paper) => (
+                  <li key={paper}>{paper}</li>
+                ))}
+              </ul>
+            ))}
           </div>
-          <ol className="steps">
-            <li>
-              <h3>You keep the data</h3>
-              <p>
-                A file or piece of text becomes a 32-byte fingerprint on your own device. The original is
-                never uploaded.
-              </p>
-            </li>
-            <li>
-              <h3>The chain keeps the other half</h3>
-              <p>
-                Fingerprints are grouped and written to a public blockchain every few minutes. We sign and pay
-                for the transaction.
-              </p>
-            </li>
-            <li>
-              <h3>Anyone can compare them</h3>
-              <p>
-                Open the shared proof, or drop a file on the check page. No account is needed, and a proof
-                file keeps working even if we don’t.
-              </p>
-            </li>
+        </div>
+
+        <section id="examples" className="area area-first">
+          <h2>When would I use this?</h2>
+          <p className="area-lead">Any time you may need to say “this is the original.”</p>
+          <ul className="examples">
+            {examples.map(({ Art, title, text }) => (
+              <li key={title} className="rise paint">
+                <Art />
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="how" className="area area-sand">
+          <h2>You do three small things</h2>
+          <ol className="moves">
+            {yourSteps.map(({ Art, title, text }) => (
+              <li key={title} className="rise">
+                <Art />
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
           </ol>
-        </div>
-      </section>
+        </section>
 
-      <section className="band band-code">
-        <div className="wide split">
-          <div>
-            <h2>Two requests from your app</h2>
+        <section className="area area-sky area-left">
+          <h2>And here’s what we do</h2>
+          <p className="area-lead">Let’s follow one file, “Rent agreement.pdf”, all the way through.</p>
+          <ol className="journey">
+            {ourSteps.map(({ Art, title, text, where }, i) => (
+              <li key={title}>
+                <div className="journey-art">
+                  <Art />
+                  {Art === SmallPop && <code>7f3a91…c21e</code>}
+                </div>
+                <h3>
+                  {i + 1}. {title}
+                </h3>
+                <p>{text}</p>
+                <p className="where">{where}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="later">
+            <h3>Later, someone checks a copy</h3>
             <p>
-              Hash the data, send the hash. Then ask whether a copy still matches. It is plain HTTP and JSON,
-              in any language.
+              Their browser makes a fingerprint of their file and we look for it in the book. Same fingerprint
+              means it’s the original. A different one means something changed.
             </p>
-            <Link className="button" href="/docs">
-              Read the docs
-            </Link>
           </div>
-          <Code
-            label="Record and check with fetch"
-            code={`// Record it
+        </section>
+
+        <section className="area area-extras">
+          <h2>Nice things to know</h2>
+          <ul className="extras">
+            {extras.map(({ Icon, title, text }) => (
+              <li key={title}>
+                <Icon size={52} />
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="developers" className="developers">
+          <Drip from="var(--bg)" flip />
+          <div className="developers-in">
+            <div>
+              <h2>Building an app?</h2>
+              <p>
+                Add freezing to your own app or website with two short requests. It works with any language,
+                and you never have to touch the blockchain yourself.
+              </p>
+              <Link className="button button-large" href="/docs">
+                Read the docs
+              </Link>
+            </div>
+            <Code
+              label="Freeze and check with fetch"
+              code={`// Freeze it
 await fetch('https://api.example.com/v1/records', {
   method: 'POST',
   headers: {
@@ -95,48 +286,38 @@ const res = await fetch('https://api.example.com/v1/verify', {
   body: JSON.stringify({ hash }),
 })
 const { status } = await res.json() // "verified"`}
-          />
-        </div>
-      </section>
+            />
+          </div>
+        </section>
 
-      <section className="band">
-        <div className="wide split">
-          <h2>Good to know first</h2>
-          <dl className="answers">
+        <section id="questions" className="questions paint">
+          <div className="questions-in">
+            <h2>Questions people ask</h2>
             <div>
-              <dt>What does a proof show?</dt>
-              <dd>
-                That this exact data existed by a certain time and has not changed since. It does not show who
-                made it or whether it is true.
-              </dd>
+              {questions.map(({ q, a }, i) => (
+                <details key={q} open={i === 0}>
+                  <summary>
+                    {q} <Plus size={26} />
+                  </summary>
+                  <p>{a}</p>
+                </details>
+              ))}
             </div>
-            <div>
-              <dt>Can someone read my data from the blockchain?</dt>
-              <dd>
-                No. Only fingerprints are stored, and they can’t be turned back into the data. Very short or
-                guessable text, like a phone number, could be found by trying every option, so add something
-                random to it first.
-              </dd>
-            </div>
-            <div>
-              <dt>What if Tallystick goes away?</dt>
-              <dd>
-                Download the proof file for each record. With it and your own copy, the check can be made
-                directly against the blockchain.
-              </dd>
-            </div>
-          </dl>
-        </div>
-      </section>
+          </div>
+        </section>
 
-      <section className="band closing">
-        <div className="wide">
-          <h2>Record something now</h2>
-          <Link className="button button-primary button-large" href="/sign-up">
-            Create an account
+        <section className="closing">
+          <h2>Get it on ice</h2>
+          <Link className="button button-large" href="/sign-up">
+            Freeze your first file
           </Link>
-        </div>
-      </section>
+          <p className="giant" aria-hidden="true">
+            {[...'Tallystick'].map((letter, i) => (
+              <span key={i}>{letter}</span>
+            ))}
+          </p>
+        </section>
+      </div>
     </SiteShell>
   )
 }

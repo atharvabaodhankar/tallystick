@@ -1,34 +1,63 @@
-/* Tokens. The build resolves light-dark() where a token is declared, so a section that sets its
-   own color-scheme has to declare them again. The landing hero does. */
+/* Tokens. The build resolves light-dark() where a token is declared, so an area that sets its own
+   color-scheme has to declare them again. `.paint` does: it is for colored areas that look the same in
+   both themes and always carry dark text. */
 :root,
-.hero {
+.paint {
   color-scheme: light dark;
-  --bg: light-dark(#f7f4f7, #1b0e18);
-  --side: light-dark(#f0eaef, #160b13);
-  --surface: light-dark(#ffffff, #261521);
-  --raised: light-dark(#ffffff, #321d2c);
-  --ink: light-dark(#24101e, #f6ecf2);
-  --muted: light-dark(#6c5866, #bba3b3);
-  --line: light-dark(#e0d6de, #452c3d);
-  --edge: light-dark(#93808d, #8f7487); /* control borders, 3:1 */
-  --plum: light-dark(#5a1846, #e3b7d3);
-  --plum-hover: light-dark(#722259, #f0cde2);
-  --on-plum: light-dark(#ffffff, #2b0a22);
-  --tint: light-dark(#f0e4ec, #41243a);
-  --brass: light-dark(#8a6212, #e0b252);
-  --brass-fill: light-dark(#b98528, #e0b252); /* shapes, not text */
-  --good: light-dark(#1b6b4a, #6fd0a2);
-  --good-tint: light-dark(#e3f1ea, #17352a);
-  --bad: light-dark(#b3261e, #ff9c92);
-  --bad-tint: light-dark(#fbe9e7, #46201f);
-  --shade: light-dark(#24101e59, #0a0408b3);
+  --bg: light-dark(#ffffff, #120d3b);
+  --side: light-dark(#d8f1ff, #0d0930);
+  --surface: light-dark(#ffffff, #1d1656);
+  --raised: light-dark(#ffffff, #261e68);
+  --ink: light-dark(#1b1464, #f3f1ff);
+  --muted: light-dark(#544e86, #bdb7ea);
+  --line: light-dark(#dfeaf3, #372e82);
+  --edge: light-dark(#7f79ae, #8880cc); /* control borders, 3:1 */
+  --tint: light-dark(#e6f5ff, #2f2678);
+  --accent: light-dark(#c91443, #ff93ac); /* links and marks */
+  --button: #d9184a;
+  --button-hover: #b80f3a;
+  --good: light-dark(#0b6b50, #6fe3bf);
+  --good-tint: light-dark(#d3f8ea, #0f4a4c);
+  --bad: light-dark(#c0143f, #ff9db0);
+  --bad-tint: light-dark(#ffe1e8, #5c1647);
+  --shade: light-dark(#1b146466, #05031ab3);
 
-  --sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
-  --mono: "Spline Sans Mono Variable", ui-monospace, monospace;
+  /* Flavors that stay the same in both themes */
+  --blueberry: #1b1464;
+  --mango: #ffc247;
+  --mango-soft: #ffe1a1;
+  --mint: #a9f0d8;
+  --ice: #bfe8ff;
+  --lychee: #ffc9d7;
+  /* Grounds of the public pages */
+  --sky: light-dark(#bfe8ff, #1d1656);
+  --sand: light-dark(#ffe1a1, #261e68);
+  --deep: light-dark(#1b1464, #0a0626);
+
+  /* Ice pop layers */
+  --flavor-0: #e11d4b;
+  --flavor-1: #ffc9d7;
+  --flavor-2: #19b88a;
+  --flavor-3: #3c9dff;
+  --flavor-4: #ff7a3d;
+  --flavor-5: light-dark(#1b1464, #8478ff);
+
+  /* Icon accents. Icons on a filled button switch to one color. */
+  --icon-red: light-dark(#e11d4b, #ff5c80);
+  --icon-yellow: #ffb938;
+  --icon-green: #19b88a;
+  --icon-blue: light-dark(#3c9dff, #59acff);
+  --icon-cut: light-dark(#ffffff, #1d1656);
+
+  --display: "Bagel Fat One", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --sans: "Figtree Variable", system-ui, sans-serif;
+  --mono: "DM Mono", ui-monospace, monospace;
+  --bounce: cubic-bezier(0.3, 1.9, 0.5, 1);
   --row: 14px;
   --gutter: clamp(16px, 4vw, 40px);
 }
-:root[data-theme="light"] {
+:root[data-theme="light"],
+.paint {
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -47,30 +76,40 @@ html {
   scroll-padding-top: 24px;
   text-size-adjust: 100%;
 }
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 400 1rem / 1.55 var(--sans);
+  font: 450 1.0625rem / 1.5 var(--sans);
   overflow-wrap: break-word;
 }
 h1,
 h2,
 h3 {
   margin: 0;
-  font-weight: 640;
+  font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.012em;
   text-wrap: balance;
 }
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.08;
+}
 h1 {
-  font-size: 1.75rem;
+  font-size: 2.5rem;
 }
 h2 {
-  font-size: 1.1875rem;
+  font-size: 1.5rem;
 }
 h3 {
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
 }
 p,
 dl,
@@ -90,7 +129,7 @@ p {
 }
 strong,
 dt {
-  font-weight: 600;
+  font-weight: 700;
 }
 code,
 kbd {
@@ -98,23 +137,23 @@ kbd {
   font-size: 0.875em;
 }
 a {
-  color: var(--plum);
+  color: var(--accent);
   text-underline-offset: 0.18em;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: 1.5px;
 }
 a:hover {
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 3px;
 }
 :focus-visible {
-  outline: 2px solid var(--plum);
-  outline-offset: 2px;
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
 }
 h2:focus {
   outline: none;
 }
 svg {
   flex: none;
-  vertical-align: -0.2em;
+  vertical-align: -0.25em;
 }
 button,
 input,
@@ -135,6 +174,53 @@ fieldset {
   border: 0;
   min-width: 0;
 }
+
+/* Icons: one main color that follows the text, plus accents */
+.icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon [class^="i-"] {
+  stroke: none;
+}
+.i-ink {
+  fill: currentColor;
+}
+.i-red {
+  fill: var(--icon-red);
+}
+.i-yellow {
+  fill: var(--icon-yellow);
+}
+.i-green {
+  fill: var(--icon-green);
+}
+.i-blue {
+  fill: var(--icon-blue);
+}
+.i-cut {
+  fill: var(--icon-cut);
+}
+.l-red {
+  stroke: var(--icon-red);
+}
+.l-yellow {
+  stroke: var(--icon-yellow);
+}
+.l-green {
+  stroke: var(--icon-green);
+}
+.l-blue {
+  stroke: var(--icon-blue);
+}
+.l-cut {
+  stroke: var(--icon-cut);
+  stroke-width: 2.2;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -148,9 +234,10 @@ fieldset {
   left: 16px;
   top: -80px;
   z-index: 10;
-  padding: 10px 16px;
-  background: var(--plum);
-  color: var(--on-plum);
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--button);
+  color: #fff;
 }
 .skip:focus {
   top: 12px;

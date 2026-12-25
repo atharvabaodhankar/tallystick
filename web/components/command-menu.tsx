@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { nameOf } from '@/lib/hash'
 import { findRecords } from '@/lib/record-actions'
 import { Docs, Key, Overview, Plus, Records, Search, Settings, Verify } from './icons'
-import { Tally } from './tally'
+import { Pop } from './pop'
 
 type Found = { id: string; hash: string; label: string | null; status: 'pending' | 'anchored' }
 
@@ -73,20 +73,20 @@ function Palette({ onClose, onAdd }: { onClose: () => void; onAdd: () => void })
     router.push(href)
   }
   const pages = [
-    { label: 'Add records', icon: <Plus />, run: onAdd },
-    { label: 'Overview', icon: <Overview />, run: go('/app') },
-    { label: 'Records', icon: <Records />, run: go('/app/records') },
-    { label: 'API keys', icon: <Key />, run: go('/app/keys') },
+    { label: 'Freeze files', icon: <Plus />, run: onAdd },
+    { label: 'Home', icon: <Overview />, run: go('/app') },
+    { label: 'My files', icon: <Records />, run: go('/app/records') },
+    { label: 'For developers', icon: <Key />, run: go('/app/keys') },
     { label: 'Settings', icon: <Settings />, run: go('/app/settings') },
     { label: 'Check a file', icon: <Verify />, run: go('/verify') },
-    { label: 'Docs', icon: <Docs />, run: go('/docs') },
+    { label: 'Developer docs', icon: <Docs />, run: go('/docs') },
   ].filter((p) => p.label.toLowerCase().includes(query.trim().toLowerCase()))
   const options = [
     ...pages.map((p) => ({ ...p, key: p.label })),
     ...found.map((r) => ({
       key: r.id,
       label: nameOf(r),
-      icon: <Tally hash={r.hash} size="sm" state={r.status === 'anchored' ? 'joined' : 'waiting'} />,
+      icon: <Pop hash={r.hash} size="sm" state={r.status === 'anchored' ? 'joined' : 'waiting'} />,
       run: go(`/app/records/${r.id}`),
     })),
   ]
@@ -100,11 +100,11 @@ function Palette({ onClose, onAdd }: { onClose: () => void; onAdd: () => void })
           // biome-ignore lint/a11y/noAutofocus: opening a search dialog should place the cursor in it
           autoFocus
           role="combobox"
-          aria-label="Search records and pages"
+          aria-label="Search files and pages"
           aria-expanded="true"
           aria-controls={`${id}-list`}
           aria-activedescendant={options.length ? `${id}-${index}` : undefined}
-          placeholder="Search records and pages"
+          placeholder="Search files and pages"
           value={query}
           onChange={(e) => {
             setQuery(e.target.value)
@@ -136,7 +136,7 @@ function Palette({ onClose, onAdd }: { onClose: () => void; onAdd: () => void })
         ))}
       </div>
       <p className="command-note" role="status">
-        {note || (options.length ? '' : 'Nothing matches. Try part of a label, or the start of a hash.')}
+        {note || (options.length ? '' : 'Nothing matches. Try part of the file’s name.')}
       </p>
     </div>
   )

@@ -64,7 +64,7 @@ export function NewKey() {
               name="name"
               maxLength={80}
               autoComplete="off"
-              hint="Where it will be used, like “Billing server”. It appears on the records it adds."
+              hint="Where it will be used, like “Billing server”. You’ll see it next to the files it freezes."
               error={problem}
             />
             {error && <Notice>{error}</Notice>}
@@ -95,8 +95,8 @@ export function RevokeKey({ id, name }: { id: string; name: string }) {
       <Dialog open={open} onClose={() => setOpen(false)} title={`Revoke ${name}?`}>
         <div className="stack">
           <p>
-            Anything using this key stops working straight away. Records it added are kept. This can’t be
-            undone.
+            Anything using this key stops working straight away. Files it already froze stay frozen. This
+            can’t be undone.
           </p>
           {error && <Notice>{error}</Notice>}
           <footer className="dialog-foot">

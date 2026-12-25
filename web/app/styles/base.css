@@ -1,0 +1,169 @@
+/* Tokens. The build resolves light-dark() where a token is declared, so a section that sets its
+   own color-scheme has to declare them again. The landing hero does. */
+:root,
+.hero {
+  color-scheme: light dark;
+  --bg: light-dark(#f7f4f7, #1b0e18);
+  --side: light-dark(#f0eaef, #160b13);
+  --surface: light-dark(#ffffff, #261521);
+  --raised: light-dark(#ffffff, #321d2c);
+  --ink: light-dark(#24101e, #f6ecf2);
+  --muted: light-dark(#6c5866, #bba3b3);
+  --line: light-dark(#e0d6de, #452c3d);
+  --edge: light-dark(#93808d, #8f7487); /* control borders, 3:1 */
+  --plum: light-dark(#5a1846, #e3b7d3);
+  --plum-hover: light-dark(#722259, #f0cde2);
+  --on-plum: light-dark(#ffffff, #2b0a22);
+  --tint: light-dark(#f0e4ec, #41243a);
+  --brass: light-dark(#8a6212, #e0b252);
+  --brass-fill: light-dark(#b98528, #e0b252); /* shapes, not text */
+  --good: light-dark(#1b6b4a, #6fd0a2);
+  --good-tint: light-dark(#e3f1ea, #17352a);
+  --bad: light-dark(#b3261e, #ff9c92);
+  --bad-tint: light-dark(#fbe9e7, #46201f);
+  --shade: light-dark(#24101e59, #0a0408b3);
+
+  --sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --mono: "Spline Sans Mono Variable", ui-monospace, monospace;
+  --row: 14px;
+  --gutter: clamp(16px, 4vw, 40px);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+:root[data-density="compact"] {
+  --row: 6px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: 24px;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1rem / 1.55 var(--sans);
+  overflow-wrap: break-word;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 640;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: 1.75rem;
+}
+h2 {
+  font-size: 1.1875rem;
+}
+h3 {
+  font-size: 1.0625rem;
+}
+p,
+dl,
+dd,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+p {
+  text-wrap: pretty;
+}
+strong,
+dt {
+  font-weight: 600;
+}
+code,
+kbd {
+  font-family: var(--mono);
+  font-size: 0.875em;
+}
+a {
+  color: var(--plum);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 2px solid var(--plum);
+  outline-offset: 2px;
+}
+h2:focus {
+  outline: none;
+}
+svg {
+  flex: none;
+  vertical-align: -0.2em;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+select,
+summary,
+label:has(input) {
+  cursor: pointer;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  z-index: 10;
+  padding: 10px 16px;
+  background: var(--plum);
+  color: var(--on-plum);
+}
+.skip:focus {
+  top: 12px;
+}
+.facts > .print-only {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

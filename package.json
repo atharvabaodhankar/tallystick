@@ -1,0 +1,26 @@
+{
+  "name": "tallystick",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "api",
+    "web"
+  ],
+  "scripts": {
+    "dev": "npm run stack -w api --",
+    "dev:services": "npm run stack -w api -- --no-web",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm test -w api",
+    "e2e": "npm run e2e -w web",
+    "build": "npm run build --workspaces"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "typescript": "5.9.3"
+  }
+}

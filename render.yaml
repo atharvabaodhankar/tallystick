@@ -1,0 +1,30 @@
+# The API. The web app deploys to Vercel; see README.md.
+services:
+  - type: web
+    name: tallystick-api
+    runtime: node
+    plan: free
+    autoDeployTrigger: checksPass
+    buildFilter:
+      paths: [api/**, contracts/**, package.json, package-lock.json, render.yaml]
+    buildCommand: npm ci --include=dev && npm run build -w api
+    # Migrations run here because the free plan has no pre-deploy step
+    startCommand: npm run migrate -w api && npm start -w api
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: CHAIN_ID
+        value: "84532"
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: RPC_URL
+        sync: false
+      - key: CONTRACT_ADDRESS
+        sync: false
+      - key: PRIVATE_KEY
+        sync: false
+      - key: ANCHOR_SECRET
+        generateValue: true
